@@ -1,582 +1,92 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101010">
-<title>Thai-fit | إدارة الأكاديمية</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><title>Thai-fit | إدارة الأكاديمية</title>
 <style>
 :root{--bg:#0b0b0d;--panel:#151518;--panel2:#1d1d22;--line:#303036;--red:#ed242b;--red2:#a90f18;--text:#f5f5f6;--muted:#a6a6ad;--green:#27c17e;--gold:#e5b64b}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top right,#261014 0,#0b0b0d 42%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
-button:hover{transform:translateY(-2px);box-shadow:0 7px 20px #ed242b30}
-button:active{transform:scale(.97)}
-header{position:sticky;top:0;z-index:5;background:#101013ed;backdrop-filter:blur(14px);border-bottom:1px solid #3a2024;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:23px;font-weight:900;color:var(--red);letter-spacing:.4px}
-.brand small{display:block;font-size:11px;color:#bbb;font-weight:400;margin-top:4px}
-.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{border:1px solid #3c3033;background:#211518;color:#ffb7b9;padding:8px 12px;border-radius:30px;font-size:12px}
-.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 70px)}
-aside{padding:20px 14px;border-left:1px solid var(--line);background:#10101399}
-.nav-title{color:#777;font-size:11px;margin:10px 12px 12px}
-nav{display:grid;gap:7px}
-.navbtn{width:100%;text-align:right;border:1px solid transparent;background:transparent;color:#c7c7cc;padding:13px 14px;border-radius:12px;display:flex;gap:11px;align-items:center}
-.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#451217,#241114);border-color:#70232a;color:white}
-.navbtn .ico{width:24px;text-align:center;font-size:17px}
-main{padding:24px;min-width:0}
-.page{display:none;animation:fade .25s ease}
-.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.pagehead h1{margin:0;font-size:24px}
-.sub{color:var(--muted);font-size:13px;margin-top:7px}
-.btn{border:0;border-radius:10px;padding:11px 16px;color:white;background:linear-gradient(135deg,var(--red),var(--red2));font-weight:700}
-.btn.secondary{background:#29292f;border:1px solid #414149;color:#eee}
-.btn.ghost{background:transparent;border:1px solid #45454d;color:#ddd}
-.btn.danger{background:#45171b;border:1px solid #8d282e;color:#ffb6b8}
-.btn.small{padding:7px 10px;font-size:12px;border-radius:8px}
-.grid{display:grid;gap:14px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
-.stat,.card{background:linear-gradient(145deg,#1a1a1f,#121215);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0003}
-.stat{position:relative;overflow:hidden}
-.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#ed242b13;left:-25px;top:-30px}
-.stat .label{color:var(--muted);font-size:13px}
-.stat .num{font-size:29px;font-weight:900;margin-top:10px}
-.stat .hint{font-size:11px;color:#999;margin-top:6px}
-.two{grid-template-columns:1.2fr .8fr}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card h2{font-size:17px;margin:0 0 16px}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.quick button{background:#211417;border:1px solid #512027;color:#f5d9da;padding:16px;border-radius:12px;text-align:right}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px 13px;text-align:right;border-bottom:1px solid #29292f;font-size:13px;white-space:nowrap}
-th{color:#ff9da1;background:#211417;font-weight:700}
-tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#ffffff08}
-.muted{color:var(--muted)}
-.empty{text-align:center;color:#999;padding:24px}
-.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:grid;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-size:12px;color:#c9c9ce}
-.field input,.field select,.field textarea{width:100%;background:#0e0e11;color:#f4f4f5;border:1px solid #393940;border-radius:9px;padding:11px;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed242b1c}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.badge{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;background:#202b25;color:#70e0a8}
-.badge.bad{background:#39191c;color:#ff9ca1}
-.badge.warn{background:#382b15;color:#f0ca70}
-.search{max-width:300px;background:#0e0e11;border:1px solid #393940;color:white;padding:10px 12px;border-radius:9px}
-.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
-.modal.show{display:flex}
-.dialog{width:min(720px,100%);max-height:90vh;overflow:auto;background:#17171c;border:1px solid #4b3034;border-radius:18px;padding:20px;box-shadow:0 25px 80px #000a;animation:pop .2s ease}
-@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
-.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.dialoghead h2{margin:0;font-size:19px}
-.close{border:0;background:#29292f;color:#ddd;border-radius:8px;padding:7px 11px}
-.notice{border:1px solid #624c23;background:#2a2112;color:#f1d18b;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.8;margin-bottom:16px}
-.barcodebox{display:flex;gap:9px;flex-wrap:wrap}
-.barcodebox input{flex:1;min-width:190px;background:#0e0e11;color:white;border:1px solid #444;border-radius:10px;padding:13px}
-.result{margin-top:16px;padding:18px;border-radius:14px;background:#111;border:1px solid #393940;display:none}
-.result.show{display:block}
-.result h3{margin:0 0 10px;color:#ff696f}
-.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.resultitem{background:#1c1c22;padding:12px;border-radius:9px}
-.resultitem small{display:block;color:#999;margin-bottom:6px}
-.footer{text-align:center;color:#666;padding:24px;font-size:11px}
-.payment-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
-.payment-summary div{background:#202026;border:1px solid #393940;border-radius:10px;padding:12px}
-.payment-summary small{display:block;color:#aaa;margin-bottom:7px}
-.payment-summary strong{font-size:18px}
-.login-screen{position:fixed;inset:0;background:#09090bf5;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{width:min(420px,100%);background:#17171c;border:1px solid #603038;border-radius:20px;padding:26px;box-shadow:0 25px 80px #000}
-.login-box h1{color:var(--red);text-align:center;margin:0 0 8px}
-.login-box p{text-align:center;color:#aaa;font-size:13px;margin-bottom:22px}
-.login-box input{width:100%;padding:13px;background:#0e0e11;border:1px solid #444;border-radius:10px;color:white;margin:7px 0 12px}
-.login-box button{width:100%}
-@media(max-width:900px){
-.layout{grid-template-columns:1fr}
-aside{border-left:0;border-bottom:1px solid var(--line);padding:8px 12px;position:sticky;top:65px;z-index:4;background:#101013f5}
-nav{display:flex;overflow:auto}
-.navbtn{width:auto;white-space:nowrap;padding:10px 12px}
-.nav-title{display:none}
-main{padding:16px}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:560px){
-header{padding:12px}
-.brand{font-size:19px}
-.stats{gap:9px}
-.stat{padding:13px}
-.stat .num{font-size:23px}
-.two,.three{grid-template-columns:1fr}
-.fieldgrid{grid-template-columns:1fr}
-.quick{grid-template-columns:1fr 1fr}
-.pagehead h1{font-size:20px}
-.payment-summary{grid-template-columns:1fr}
-}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#261014 0,#0b0b0d 42%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;transition:.18s}button:hover{transform:translateY(-2px);box-shadow:0 7px 20px #ed242b30}header{position:sticky;top:0;z-index:5;background:#101013ed;backdrop-filter:blur(14px);border-bottom:1px solid #3a2024;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:900;color:var(--red)}.brand small{display:block;font-size:11px;color:#bbb;font-weight:400;margin-top:4px}.header-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid #3c3033;background:#211518;color:#ffb7b9;padding:8px 12px;border-radius:30px;font-size:12px}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1550px;margin:auto;min-height:calc(100vh - 70px)}aside{padding:20px 14px;border-left:1px solid var(--line);background:#10101399}.nav-title{color:#777;font-size:11px;margin:10px 12px 12px}nav{display:grid;gap:7px}.navbtn{width:100%;text-align:right;border:1px solid transparent;background:transparent;color:#c7c7cc;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center}.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#451217,#241114);border-color:#70232a;color:white}.navbtn .ico{width:24px;text-align:center;font-size:17px}main{padding:24px;min-width:0}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}.pagehead h1{margin:0;font-size:24px}.sub{color:var(--muted);font-size:13px;margin-top:7px}.btn{border:0;border-radius:10px;padding:10px 15px;color:white;background:linear-gradient(135deg,var(--red),var(--red2));font-weight:700}.btn.secondary{background:#29292f;border:1px solid #414149;color:#eee}.btn.ghost{background:transparent;border:1px solid #45454d;color:#ddd}.btn.danger{background:#45171b;border:1px solid #8d282e;color:#ffb6b8}.btn.good{background:#145c3c}.btn.small{padding:7px 10px;font-size:12px;border-radius:8px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat,.card{background:linear-gradient(145deg,#1a1a1f,#121215);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0003}.stat{position:relative;overflow:hidden}.stat .label{color:var(--muted);font-size:13px}.stat .num{font-size:27px;font-weight:900;margin-top:10px}.stat .hint{font-size:11px;color:#999;margin-top:6px}.two{grid-template-columns:1.2fr .8fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card h2{font-size:17px;margin:0 0 16px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{background:#211417;border:1px solid #512027;color:#f5d9da;padding:15px;border-radius:12px;text-align:right}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px 12px;text-align:right;border-bottom:1px solid #29292f;font-size:13px;white-space:nowrap}th{color:#ff9da1;background:#211417;font-weight:700}tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff08}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#c9c9ce}.field input,.field select,.field textarea,.search,.barcodebox input{width:100%;background:#0e0e11;color:#f4f4f5;border:1px solid #393940;border-radius:9px;padding:11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed242b1c}.actions{display:flex;gap:7px;flex-wrap:wrap}.badge{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;background:#202b25;color:#70e0a8}.badge.bad{background:#39191c;color:#ff9ca1}.badge.warn{background:#382b15;color:#f0ca70}.search{max-width:300px}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex}.dialog{width:min(720px,100%);max-height:90vh;overflow:auto;background:#17171c;border:1px solid #4b3034;border-radius:18px;padding:20px;box-shadow:0 25px 80px #000a}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialoghead h2{margin:0;font-size:19px}.close{border:0;background:#29292f;color:#ddd;border-radius:8px;padding:7px 11px}.notice{border:1px solid #624c23;background:#2a2112;color:#f1d18b;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.8;margin-bottom:16px}.barcodebox{display:flex;gap:9px;flex-wrap:wrap}.barcodebox input{flex:1;min-width:190px;padding:13px}.result{margin-top:16px;padding:18px;border-radius:14px;background:#111;border:1px solid #393940;display:none}.result.show{display:block}.result h3{margin:0 0 10px;color:#ff696f}.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.resultitem{background:#1c1c22;padding:12px;border-radius:9px}.resultitem small{display:block;color:#999;margin-bottom:6px}.payment-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.payment-summary div{background:#202026;border:1px solid #393940;border-radius:10px;padding:12px}.payment-summary small{display:block;color:#aaa;margin-bottom:7px}.payment-summary strong{font-size:18px}.footer{text-align:center;color:#666;padding:24px;font-size:11px}.login-screen{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at top right,#351117,#0b0b0d 55%)}.login-card{width:min(430px,100%);background:#17171c;border:1px solid #4b3034;border-radius:20px;padding:28px;box-shadow:0 25px 80px #0009}.login-card .brand{font-size:30px;text-align:center;margin-bottom:4px}.login-card .sub{text-align:center;margin-bottom:22px}.login-card .field{margin:12px 0}.login-card .btn{width:100%;margin-top:8px}.hidden{display:none!important}.muted{color:var(--muted)}.balance-positive{color:var(--green)}.balance-negative{color:#ff8b91}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-left:0;border-bottom:1px solid var(--line);padding:8px 12px;position:sticky;top:65px;z-index:4;background:#101013f5}nav{display:flex;overflow:auto}.navbtn{width:auto;white-space:nowrap;padding:10px 12px} .nav-title{display:none}main{padding:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{padding:12px}.brand{font-size:19px}.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:22px}.two,.three{grid-template-columns:1fr}.fieldgrid{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}.pagehead h1{font-size:20px}.payment-summary{grid-template-columns:1fr}}
+</style></head>
 <body>
-
-<div class="login-screen" id="loginScreen">
- <div class="login-box">
-  <h1>THAI-FIT</h1>
-  <p>تسجيل الدخول إلى نظام إدارة الأكاديمية</p>
-  <label>اسم المستخدم</label>
-  <input id="loginUser" autocomplete="username" placeholder="اسم المستخدم">
-  <label>كلمة المرور</label>
-  <input id="loginPass" type="password" autocomplete="current-password" placeholder="كلمة المرور">
-  <button class="btn" onclick="login()">دخول النظام</button>
-  <p id="loginError" style="color:#ff7777"></p>
- </div>
-</div>
-
-<header>
-<div class="brand">THAI-FIT <small>ACADEMY MANAGEMENT SYSTEM</small></div>
-<div class="header-actions">
- <span class="pill">● النظام المحلي</span>
- <button class="btn small" onclick="openModal('settingsModal')">الإعدادات ⚙</button>
- <button class="btn secondary small" onclick="logout()">تسجيل الخروج</button>
-</div>
-</header>
-
-<div class="layout">
-<aside>
-<div class="nav-title">القائمة الرئيسية</div>
-<nav>
-<button class="navbtn active" data-page="dashboard"><span class="ico">▦</span>الرئيسية</button>
-<button class="navbtn" data-page="players"><span class="ico">🥋</span>اللاعبون</button>
-<button class="navbtn" data-page="coaches"><span class="ico">🏅</span>الكباتن</button>
-<button class="navbtn" data-page="subscriptions"><span class="ico">🪪</span>الاشتراكات</button>
-<button class="navbtn" data-page="barcode"><span class="ico">▥</span>فحص الباركود</button>
-<button class="navbtn" data-page="finance"><span class="ico">📊</span>الحسابات والدخل</button>
-<button class="navbtn" data-page="store"><span class="ico">🛍</span>البار والمبيعات</button>
-</nav>
-</aside>
-
-<main>
-<section class="page active" id="dashboard">
-<div class="pagehead"><div><h1>لوحة التحكم</h1><div class="sub">ملخص الأكاديمية وحركة اليوم</div></div><button class="btn" onclick="openModal('quickModal')">＋ إضافة سريعة</button></div>
-<div class="grid stats">
-<div class="stat"><div class="label">إجمالي اللاعبين</div><div class="num" id="sPlayers">0</div></div>
-<div class="stat"><div class="label">الكباتن</div><div class="num" id="sCoaches">0</div></div>
-<div class="stat"><div class="label">اشتراكات نشطة</div><div class="num" id="sActive">0</div></div>
-<div class="stat"><div class="label">دخل اليوم</div><div class="num" id="sToday">0 ج.م</div></div>
-</div>
-<div class="grid two">
-<div class="card"><div class="card-head"><h2>الوصول السريع</h2></div><div class="quick">
-<button onclick="openPlayer()">＋ تسجيل لاعب</button><button onclick="openCoach()">＋ إضافة كابتن</button><button onclick="openSubscription()">＋ اشتراك جديد</button><button onclick="showPage('barcode')">▥ فحص باركود</button><button onclick="openIncome()">＋ تسجيل دخل</button><button onclick="openProduct()">＋ إضافة منتج</button>
-</div></div>
-<div class="card"><div class="card-head"><h2>تنبيهات الاشتراكات</h2></div><div id="expiryAlerts" class="muted">لا توجد تنبيهات.</div></div>
-</div>
-<div class="card" style="margin-top:14px"><div class="card-head"><h2>آخر اللاعبين المسجلين</h2><button class="btn secondary small" onclick="showPage('players')">عرض الكل</button></div><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الكابتن</th><th>الهاتف</th><th>الاشتراك</th></tr></thead><tbody id="recentPlayers"></tbody></table></div></div>
-</section>
-
-<section class="page" id="players">
-<div class="pagehead"><div><h1>اللاعبون</h1><div class="sub">ملف مستقل لكل لاعب مع إمكانية التعديل</div></div><button class="btn" onclick="openPlayer()">＋ إضافة لاعب</button></div>
-<div class="card"><div class="card-head"><h2>سجل اللاعبين</h2><input class="search" id="playerSearch" placeholder="ابحث بالاسم أو الهاتف أو الباركود" oninput="renderPlayers()"></div><div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الكود / الباركود</th><th>الهاتف</th><th>الكابتن</th><th>الاشتراك</th><th>إجراءات</th></tr></thead><tbody id="playersTable"></tbody></table></div></div>
-</section>
-
-<section class="page" id="coaches">
-<div class="pagehead"><div><h1>الكباتن</h1><div class="sub">شيت شامل وملف مستقل وحسابات لكل كابتن</div></div><button class="btn" onclick="openCoach()">＋ إضافة كابتن</button></div>
-<div class="card"><div class="card-head"><h2>كل الكباتن</h2><input class="search" id="coachSearch" placeholder="ابحث عن كابتن" oninput="renderCoaches()"></div><div class="tablewrap"><table><thead><tr><th>الكابتن</th><th>التخصص</th><th>الهاتف</th><th>عدد اللاعبين</th><th>إجراءات</th></tr></thead><tbody id="coachesTable"></tbody></table></div></div>
-<div class="card" id="coachSheet" style="margin-top:14px"><h2>شيت الكابتن</h2><div class="muted">اضغط «عرض الشيت» بجوار أي كابتن.</div></div>
-</section>
-
-<section class="page" id="subscriptions">
-<div class="pagehead"><div><h1>الاشتراكات</h1><div class="sub">الاشتراكات والدفعات والمتبقي وسجل السداد</div></div><button class="btn" onclick="openSubscription()">＋ اشتراك جديد</button></div>
-<div class="grid stats">
-<div class="stat"><div class="label">إجمالي الاشتراكات</div><div class="num" id="subTotal">0</div></div>
-<div class="stat"><div class="label">نشطة</div><div class="num" id="subActive">0</div></div>
-<div class="stat"><div class="label">منتهية</div><div class="num" id="subExpired">0</div></div>
-<div class="stat"><div class="label">تنتهي خلال 7 أيام</div><div class="num" id="subSoon">0</div></div>
-</div>
-<div class="card"><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الكابتن</th><th>النوع</th><th>البداية</th><th>النهاية</th><th>القيمة</th><th>المدفوع</th><th>الباقي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="subsTable"></tbody></table></div></div>
-</section>
-
-<section class="page" id="barcode">
-<div class="pagehead"><div><h1>فحص الباركود</h1><div class="sub">امسح الباركود أو اكتب الرقم لمعرفة حالة اشتراك اللاعب</div></div></div>
-<div class="card"><h2>البحث عن لاعب</h2><div class="barcodebox"><input id="barcodeInput" placeholder="امسح الباركود هنا أو اكتب الرقم..." autocomplete="off"><button class="btn" onclick="scanBarcode()">فحص الاشتراك</button><button class="btn secondary" onclick="startCamera()">📷 الكاميرا</button></div><div id="scanResult" class="result"></div><video id="camera" playsinline style="display:none;width:100%;max-width:420px;margin-top:14px;border-radius:12px"></video><div class="sub">يمكن استخدام قارئ باركود USB/Bluetooth.</div></div>
-</section>
-
-<section class="page" id="finance">
-<div class="pagehead"><div><h1>الحسابات والدخل</h1><div class="sub">الإيرادات والمصروفات وحسابات الكباتن</div></div><button class="btn" onclick="openIncome()">＋ حركة مالية</button></div>
-<div class="grid stats">
-<div class="stat"><div class="label">دخل اليوم</div><div class="num" id="incomeDay">0</div></div>
-<div class="stat"><div class="label">دخل الشهر</div><div class="num" id="incomeMonth">0</div></div>
-<div class="stat"><div class="label">دخل السنة</div><div class="num" id="incomeYear">0</div></div>
-<div class="stat"><div class="label">صافي الرصيد الكلي</div><div class="num" id="netIncome">0</div></div>
-</div>
-<div class="card"><div class="card-head"><h2>سجل الحركات المالية</h2><select id="financeFilter" class="search" onchange="renderFinance()"><option value="all">كل الحركات</option><option value="income">دخل فقط</option><option value="expense">مصروفات فقط</option></select></div><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>البيان</th><th>المبلغ</th><th>إجراءات</th></tr></thead><tbody id="financeTable"></tbody></table></div></div>
-</section>
-
-<section class="page" id="store">
-<div class="pagehead"><div><h1>البار والمبيعات</h1><div class="sub">المشروبات والأدوات والمخزون وتسجيل البيع</div></div><div class="actions"><button class="btn secondary" onclick="openSale()">＋ تسجيل بيع</button><button class="btn" onclick="openProduct()">＋ إضافة منتج</button></div></div>
-<div class="card"><div class="card-head"><h2>المنتجات والمخزون</h2><input class="search" id="productSearch" placeholder="ابحث عن منتج" oninput="renderProducts()"></div><div class="tablewrap"><table><thead><tr><th>المنتج</th><th>النوع</th><th>سعر البيع</th><th>سعر التكلفة</th><th>الكمية</th><th>إجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
-<div class="card" style="margin-top:14px"><h2>سجل المبيعات</h2><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>إجراءات</th></tr></thead><tbody id="salesTable"></tbody></table></div></div>
-</section>
-
-<div class="footer">Thai-fit Academy ©️ <span id="year"></span> — نظام إدارة الأكاديمية</div>
-</main>
-</div>
-
+<div id="loginScreen" class="login-screen"><div class="login-card"><div class="brand">THAI-FIT</div><div class="sub">ACADEMY MANAGEMENT SYSTEM</div><form id="loginForm"><div class="field"><label>اسم المستخدم</label><input id="loginUser" autocomplete="username" required></div><div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" autocomplete="current-password" required></div><p id="loginError" class="balance-negative"></p><button class="btn">تسجيل الدخول</button></form><p class="sub">الدخول الافتراضي: eslam — 11EEslam99</p></div></div>
+<div id="systemApp" class="hidden">
+<header><div class="brand">THAI-FIT <small>ACADEMY MANAGEMENT SYSTEM</small></div><div class="header-actions"><span class="pill">● النظام المحلي</span><button class="btn small secondary" onclick="openModal('settingsModal')">الإعدادات ⚙</button><button class="btn small danger" onclick="logout()">تسجيل الخروج</button></div></header>
+<div class="layout"><aside><div class="nav-title">القائمة الرئيسية</div><nav>
+<button class="navbtn active" data-page="dashboard"><span class="ico">▦</span>الرئيسية</button><button class="navbtn" data-page="players"><span class="ico">🥋</span>اللاعبون</button><button class="navbtn" data-page="coaches"><span class="ico">🏅</span>الكباتن</button><button class="navbtn" data-page="subscriptions"><span class="ico">🪪</span>الاشتراكات</button><button class="navbtn" data-page="playerDebts"><span class="ico">📌</span>مديونيات اللاعبين</button><button class="navbtn" data-page="coachAccounts"><span class="ico">💰</span>حسابات الكباتن</button><button class="navbtn" data-page="barcode"><span class="ico">▥</span>فحص الباركود</button><button class="navbtn" data-page="finance"><span class="ico">📊</span>الحسابات والدخل</button><button class="navbtn" data-page="store"><span class="ico">🛍</span>البار والمبيعات</button>
+</nav></aside><main>
+<section class="page active" id="dashboard"><div class="pagehead"><div><h1>لوحة التحكم</h1><div class="sub">ملخص الأكاديمية وحركة اليوم</div></div><button class="btn" onclick="openModal('quickModal')">＋ إضافة سريعة</button></div>
+<div class="grid stats"><div class="stat"><div class="label">إجمالي اللاعبين</div><div class="num" id="sPlayers">0</div><div class="hint">كل اللاعبين المسجلين</div></div><div class="stat"><div class="label">الكباتن</div><div class="num" id="sCoaches">0</div><div class="hint">عدد الكباتن المسجلين</div></div><div class="stat"><div class="label">اشتراكات نشطة</div><div class="num" id="sActive">0/div><div class="hint">حتى تاريخ اليوم</div></div><div class="stat"><div class="label">دخل اليوم</div><div class="num" id="sToday">0 ج.م</div><div class="hint">الإيرادات المحصلة اليوم</div></div></div>
+<div class="grid two"><div class="card"><div class="card-head"><h2>الوصول السريع</h2></div><div class="quick"><button onclick="openPlayer()">＋ تسجيل لاعب</button><button onclick="openCoach()">＋ إضافة كابتن</button><button onclick="openSubscription()">＋ اشتراك جديد</button><button onclick="showPage('barcode')">▥ فحص باركود</button><button onclick="openIncome()">＋ تسجيل دخل</button><button onclick="openProduct()">＋ إضافة منتج</button></div></div><div class="card"><div class="card-head"><h2>تنبيهات الاشتراكات</h2></div><div id="expiryAlerts" class="muted">لا توجد تنبيهات.</div></div></div>
+<div class="card" style="margin-top:14px"><div class="card-head"><h2>آخر اللاعبين المسجلين</h2><button class="btn secondary small" onclick="showPage('players')">عرض الكل</button></div><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الكابتن</th><th>الهاتف</th><th>الاشتراك</th></tr></thead><tbody id="recentPlayers"></tbody></table></div></div></section>
+<section class="page" id="players"><div class="pagehead"><div><h1>اللاعبون</h1><div class="sub">ملف مستقل لكل لاعب مع إمكانية التعديل الكامل</div></div><button class="btn" onclick="openPlayer()">＋ إضافة لاعب</button></div><div class="card"><div class="card-head"><h2>سجل اللاعبين</h2><input class="search" id="playerSearch" placeholder="ابحث بالاسم أو الهاتف أو الباركود" oninput="renderPlayers()"></div><div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الكود / الباركود</th><th>الهاتف</th><th>الكابتن</th><th>الاشتراك</th><th>إجراءات</th></tr></thead><tbody id="playersTable"></tbody></table></div></div></section>
+<section class="page" id="coaches"><div class="pagehead"><div><h1>الكباتن</h1><div class="sub">شيت شامل لكل الكباتن وملف منفصل لكل كابتن</div></div><button class="btn" onclick="openCoach()">＋ إضافة كابتن</button></div><div class="card"><div class="card-head"><h2>كل الكباتن</h2><input class="search" id="coachSearch" placeholder="ابحث عن كابتن" oninput="renderCoaches()"></div><div class="tablewrap"><table><thead><tr><th>الكابتن</th><th>التخصص</th><th>الهاتف</th><th>عدد اللاعبين</th><th>إجراءات</th></tr></thead><tbody id="coachesTable"></tbody></table></div></div><div class="card" id="coachSheet" style="margin-top:14px"><h2>شيت الكابتن</h2><div class="muted">اضغط «عرض الشيت» بجوار أي كابتن.</div></div></section>
+<section class="page" id="subscriptions"><div class="pagehead"><div><h1>الاشتراكات</h1><div class="sub">دفعات متعددة وسجل تحصيل لكل اشتراك</div></div><button class="btn" onclick="openSubscription()">＋ اشتراك جديد</button></div><div class="grid stats"><div class="stat"><div class="label">إجمالي الاشتراكات</div><div class="num" id="subTotal">0</div></div><div class="stat"><div class="label">نشطة</div><div class="num" id="subActive">0</div></div><div class="stat"><div class="label">منتهية</div><div class="num" id="subExpired">0</div></div><div class="stat"><div class="label">مديونية اللاعبين</div><div class="num" id="subDebt">0</div></div></div><div class="card"><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الكابتن</th><th>نوع الاشتراك</th><th>البداية</th><th>النهاية</th><th>قيمة الاشتراك</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="subsTable"></tbody></table></div></div></section>
+<section class="page" id="playerDebts"><div class="pagehead"><div><h1>مديونيات اللاعبين</h1><div class="sub">المبالغ المتبقية على اللاعبين من الاشتراكات — تختفي المديونية المفتوحة تلقائياً بعد السداد مع الاحتفاظ بسجل الدفعات</div></div><button class="btn secondary" onclick="showPage('subscriptions')">الذهاب للاشتراكات</button></div><div class="grid stats"><div class="stat"><div class="label">عدد اللاعبين عليهم مديونية</div><div class="num" id="debtPlayersCount">0</div></div><div class="stat"><div class="label">إجمالي المبالغ المتبقية</div><div class="num" id="debtTotal">0 ج.م</div></div></div><div class="card"><div class="card-head"><h2>المديونيات المفتوحة</h2><input class="search" id="debtSearch" placeholder="ابحث باسم اللاعب أو الهاتف" oninput="renderDebts()"></div><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الهاتف</th><th>الكابتن</th><th>قيمة الاشتراك</th><th>المدفوع</th><th>المتبقي عليه</th><th>آخر دفعة</th><th>إجراءات</th></tr></thead><tbody id="debtsTable"></tbody></table></div></div></section>
+<section class="page" id="coachAccounts"><div class="pagehead"><div><h1>حسابات الكباتن</h1><div class="sub">مستحقات وسلف وقبض ومكافآت وخصومات وكشف حساب لكل كابتن</div></div><button class="btn" onclick="openCoachMove()">＋ حركة مالية</button></div><div class="card"><div class="card-head"><h2>كشف حساب جميع الكباتن</h2><button class="btn secondary small" onclick="exportCoachCSV()">تصدير كشف الكباتن CSV</button></div><div class="tablewrap"><table><thead><tr><th>الكابتن</th><th>المستحقات</th><th>المكافآت</th><th>السلف</th><th>المقبوض</th><th>الخصومات</th><th>صافي المستحق</th><th>إجراءات</th></tr></thead><tbody id="coachAccountsTable"></tbody></table></div></div><div class="card" style="margin-top:14px"><h2>كل حركات الكباتن</h2><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>الكابتن</th><th>النوع</th><th>البيان</th><th>المبلغ</th><th>إجراءات</th></tr></thead><tbody id="coachMovesTable"></tbody></table></div></div></section>
+<section class="page" id="barcode"><div class="pagehead"><div><h1>فحص الباركود</h1><div class="sub">امسح الباركود أو اكتب الرقم لمعرفة حالة اشتراك اللاعب</div></div></div><div class="card"><h2>البحث عن لاعب</h2><div class="barcodebox"><input id="barcodeInput" placeholder="امسح الباركود هنا أو اكتب الرقم..." autocomplete="off"><button class="btn" onclick="scanBarcode()">فحص الاشتراك</button><button class="btn secondary" onclick="startCamera()">📷 الكاميرا</button></div><div id="scanResult" class="result"></div><video id="camera" playsinline style="display:none;width:100%;max-width:420px;margin-top:14px;border-radius:12px"></video><div class="sub">يمكن استخدام قارئ باركود USB/Bluetooth كلوحة مفاتيح.</div></div></section>
+<section class="page" id="finance"><div class="pagehead"><div><h1>الحسابات والدخل</h1><div class="sub">الإيرادات المحصلة والمصروفات اليومية والشهرية والسنوية</div></div><button class="btn" onclick="openIncome()">＋ حركة مالية</button></div><div class="grid stats"><div class="stat"><div class="label">دخل اليوم</div><div class="num" id="incomeDay">0</div></div><div class="stat"><div class="label">دخل الشهر</div><div class="num" id="incomeMonth">0</div></div><div class="stat"><div class="label">دخل السنة</div><div class="num" id="incomeYear">0</div></div><div class="stat"><div class="label">صافي الرصيد الكلي</div><div class="num" id="netIncome">0</div></div></div><div class="card"><div class="card-head"><h2>سجل الحركات المالية</h2><select id="financeFilter" class="search" onchange="renderFinance()"><option value="all">كل الحركات</option><option value="income">دخل فقط</option><option value="expense">مصروفات فقط</option></select></div><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>البيان</th><th>المبلغ</th><th>إجراءات</th></tr></thead><tbody id="financeTable"></tbody></table></div></div></section>
+<section class="page" id="store"><div class="pagehead"><div><h1>البار والمبيعات</h1><div class="sub">المشروبات والأدوات والمخزون وتسجيل البيع</div></div><div class="actions"><button class="btn secondary" onclick="openSale()">＋ تسجيل بيع</button><button class="btn" onclick="openProduct()">＋ إضافة منتج</button></div></div><div class="card"><div class="card-head"><h2>المنتجات والمخزون</h2><input class="search" id="productSearch" placeholder="ابحث عن منتج" oninput="renderProducts()"></div><div class="tablewrap"><table><thead><tr><th>المنتج</th><th>النوع</th><th>الباركود</th><th>سعر البيع</th><th>سعر التكلفة</th><th>الكمية</th><th>إجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div></div><div class="card" style="margin-top:14px"><h2>سجل المبيعات</h2><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>إجراءات</th></tr></thead><tbody id="salesTable"></tbody></table></div></div></section>
+<div class="footer">Thai-fit Academy © <span id="year"></span> — نظام إدارة الأكاديمية</div>
+</main></div></div>
 <div class="modal" id="editModal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">إضافة</h2><button class="close" onclick="closeModal('editModal')">✕</button></div><form id="editForm" class="fieldgrid"></form></div></div>
-<div class="modal" id="quickModal"><div class="dialog"><div class="dialoghead"><h2>إضافة سريعة</h2><button class="close" onclick="closeModal('quickModal')">✕</button></div><div class="quick"><button onclick="closeModal('quickModal');openPlayer()">＋ لاعب</button><button onclick="closeModal('quickModal');openCoach()">＋ كابتن</button><button onclick="closeModal('quickModal');openSubscription()">＋ اشتراك</button><button onclick="closeModal('quickModal');openIncome()">＋ دخل</button><button onclick="closeModal('quickModal');openProduct()">＋ منتج</button><button onclick="closeModal('quickModal');openSale()">＋ بيع</button></div></div></div>
-<div class="modal" id="settingsModal"><div class="dialog"><div class="dialoghead"><h2>الإعدادات والنسخ الاحتياطي</h2><button class="close" onclick="closeModal('settingsModal')">✕</button></div><div class="notice">البيانات محفوظة على نفس المتصفح والجهاز. لا تمسح بيانات المتصفح قبل تصدير نسخة احتياطية.</div><div class="actions"><button class="btn" onclick="exportData()">تنزيل نسخة احتياطية</button><label class="btn secondary">استيراد نسخة<input type="file" accept="application/json" onchange="importData(event)" hidden></label><button class="btn secondary" onclick="changeLogin()">تغيير بيانات الدخول</button><button class="btn danger" onclick="resetData()">مسح كل البيانات</button></div></div></div>
-<div class="modal" id="historyModal"><div class="dialog"><div class="dialoghead"><h2>سجل دفعات الاشتراك</h2><button class="close" onclick="closeModal('historyModal')">✕</button></div><div id="historyContent"></div></div></div>
-
-<script>
-const DBKEY='thaifit_v1';
-const blank=()=>({players:[],coaches:[],subs:[],finance:[],products:[],sales:[]});
-let db=loadDB();
-function loadDB(){try{return {...blank(),...JSON.parse(localStorage.getItem(DBKEY)||'{}')}}catch(e){return blank()}}
+<div class="modal" id="quickModal"><div class="dialog"><div class="dialoghead"><h2>إضافة سريعة</h2><button class="close" onclick="closeModal('quickModal')">✕</button></div><div class="quick"><button onclick="quick('player')">＋ لاعب</button><button onclick="quick('coach')">＋ كابتن</button><button onclick="quick('sub')">＋ اشتراك</button><button onclick="quick('income')">＋ دخل</button><button onclick="quick('product')">＋ منتج</button><button onclick="quick('sale')">＋ بيع</button></div></div></div>
+<div class="modal" id="settingsModal"><div class="dialog"><div class="dialoghead"><h2>الإعدادات والنسخ الاحتياطي</h2><button class="close" onclick="closeModal('settingsModal')">✕</button></div><div class="notice">البيانات محفوظة محليًا على هذا المتصفح والجهاز. تسجيل الخروج يدوي فقط؛ لا يوجد قفل تلقائي بسبب عدم النشاط. ملف HTML المحلي لا يوفر حماية كاملة أمام من يستطيع الوصول إلى ملفات الجهاز أو أدوات المطور.</div><form id="credentialsForm" class="fieldgrid"><div class="field"><label>اسم المستخدم الجديد</label><input name="username" required></div><div class="field"><label>كلمة المرور الحالية</label><input name="oldPassword" type="password" required></div><div class="field"><label>كلمة المرور الجديدة</label><input name="newPassword" type="password" required></div><div class="field full"><button class="btn">تغيير بيانات الدخول</button></div></form><hr style="border-color:#333;margin:18px 0"><div class="actions"><button class="btn" onclick="exportData()">تنزيل نسخة احتياطية</button><label class="btn secondary">استيراد نسخة<input type="file" accept="application/json" onchange="importData(event)" hidden></label><button class="btn danger" onclick="resetData()">مسح كل البيانات</button></div></div></div>
+<script>const DBKEY='thaifit_v1';
+const blank=()=>({players:[],coaches:[],subs:[],finance:[],products:[],sales:[],coachMoves:[],settings:{username:'eslam',password:'11EEslam99'}});
+let db=loadDB(),failedLogins=0;
+function loadDB(){try{let old=JSON.parse(localStorage.getItem(DBKEY)||'{}');let d={...blank(),...old};d.settings={...blank().settings,...(old.settings||{})};d.coachMoves=Array.isArray(d.coachMoves)?d.coachMoves:[];d.subs=d.subs.map(s=>({...s,amount:Number(s.amount)||0,paid:Number(s.paid)||0,payments:Array.isArray(s.payments)?s.payments:[]}));return d}catch(e){return blank()}}
 function save(){localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-const uid=()=>Date.now()+Math.floor(Math.random()*1000);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>(Number(n)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
-function daysLeft(date){return Math.ceil((new Date(date+'T23:59:59')-new Date())/86400000)}
-function currentSub(playerId){return db.subs.filter(s=>s.playerId==playerId).sort((a,b)=>b.end.localeCompare(a.end))[0]}
-function coachName(id){return db.coaches.find(c=>c.id==id)?.name||'غير محدد'}
-function playerName(id){return db.players.find(p=>p.id==id)?.name||'لاعب محذوف'}
+const $=id=>document.getElementById(id),today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},uid=()=>Date.now()+Math.floor(Math.random()*1000),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>(Number(n)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+function daysLeft(date){if(!date||! /^\d{4}-\d{2}-\d{2}$/.test(date))return -9999;let a=new Date(date+'T12:00:00'),b=new Date(today()+'T12:00:00');return Math.ceil((a-b)/86400000)}
+function currentSub(playerId){return db.subs.filter(s=>s.playerId==playerId).sort((a,b)=>(b.end||'').localeCompare(a.end||''))[0]}
+function coachName(id){return db.coaches.find(c=>c.id==id)?.name||'غير محدد'}function playerName(id){return db.players.find(p=>p.id==id)?.name||'لاعب محذوف'}
 function statusOf(s){let d=daysLeft(s.end);return d<0?'<span class="badge bad">منتهي</span>':d<=7?'<span class="badge warn">ينتهي قريباً</span>':'<span class="badge">نشط</span>'}
-
-/* تسجيل الدخول - لا يوجد إغلاق تلقائي للجلسة */
-function getLogin(){try{return JSON.parse(localStorage.getItem('thaifit_login')||'null')||{user:'eslam',pass:'11EEslam99'}}catch(e){return {user:'eslam',pass:'11EEslam99'}}}
-function login(){
- const c=getLogin();
- if($('loginUser').value===c.user&&$('loginPass').value===c.pass){
-  sessionStorage.setItem('thaifit_logged','yes');
-  $('loginScreen').style.display='none';
-  $('loginError').textContent='';
- }else $('loginError').textContent='اسم المستخدم أو كلمة المرور غير صحيحة';
-}
-function logout(){if(confirm('هل تريد تسجيل الخروج؟')){sessionStorage.removeItem('thaifit_logged');$('loginScreen').style.display='flex';$('loginPass').value=''}}
-function changeLogin(){
- let user=prompt('اكتب اسم المستخدم الجديد',getLogin().user);if(user===null||!user.trim())return;
- let pass=prompt('اكتب كلمة المرور الجديدة');if(pass===null||!pass)return;
- localStorage.setItem('thaifit_login',JSON.stringify({user:user.trim(),pass}));
- alert('تم تغيير بيانات الدخول');
-}
-if(sessionStorage.getItem('thaifit_logged')==='yes')$('loginScreen').style.display='none';
-
+function showLogin(){ $('systemApp').classList.add('hidden');$('loginScreen').classList.remove('hidden') }
+function login(e){e.preventDefault();if($('loginUser').value===db.settings.username&&$('loginPass').value===db.settings.password){failedLogins=0;$('loginError').textContent='';$('loginScreen').classList.add('hidden');$('systemApp').classList.remove('hidden');renderAll()}else{failedLogins++;$('loginError').textContent='بيانات الدخول غير صحيحة ('+failedLogins+'/5)';if(failedLogins>=5){$('loginError').textContent='محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.';$('loginForm').querySelector('button').disabled=true;setTimeout(()=>{$('loginForm').querySelector('button').disabled=false;failedLogins=0},60000)}}}
+$('loginForm').addEventListener('submit',login);function logout(){showLogin();$('loginPass').value=''}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function openModal(id){$(id).classList.add('show')}
-function closeModal(id){$(id).classList.remove('show')}
-
-function field(label,name,type='text',value='',opts=null,required=true){
- let input='';
- if(type==='select')input=`<select name="${name}" ${required?'required':''}>${(opts||[]).map(o=>`<option value="${esc(o.value)}" ${String(o.value)===String(value)?'selected':''}>${esc(o.label)}</option>`).join('')}</select>`;
- else input=`<input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='number'?'step="any"':''}>`;
- return `<div class="field"><label>${label}</label>${input}</div>`;
-}
-function openForm(title,fields,onSave){
- $('modalTitle').textContent=title;
- const form=$('editForm');
- form.innerHTML=fields.join('')+`<div class="field full actions"><button class="btn" type="submit">حفظ البيانات</button><button class="btn secondary" type="button" onclick="closeModal('editModal')">إلغاء</button></div>`;
- form.onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());onSave(data);closeModal('editModal')};
- openModal('editModal');
-}
-
-function openPlayer(id=null){
- let p=db.players.find(x=>x.id==id)||{};
- openForm(id?'تعديل بيانات اللاعب':'تسجيل لاعب جديد',[
- field('اسم اللاعب','name','text',p.name||''),
- field('رقم الهاتف','phone','tel',p.phone||''),
- field('العمر','age','number',p.age||''),
- field('الباركود / رقم العضوية','barcode','text',p.barcode||('TF'+String(uid()).slice(-8))),
- field('الكابتن المسؤول','coachId','select',p.coachId||'',[{value:'',label:'اختر الكابتن'},...db.coaches.map(c=>({value:c.id,label:c.name}))],false),
- field('ملاحظات','notes','text',p.notes||'',null,false)
- ],d=>{
-  if(id)Object.assign(p,d,{age:Number(d.age)||0,coachId:d.coachId?Number(d.coachId):''});
-  else db.players.push({id:uid(),...d,age:Number(d.age)||0,coachId:d.coachId?Number(d.coachId):'',created:today()});
-  save();
- });
-}
-
-function openCoach(id=null){
- let c=db.coaches.find(x=>x.id==id)||{};
- openForm(id?'تعديل الكابتن':'إضافة كابتن',[
- field('اسم الكابتن','name','text',c.name||''),
- field('رقم الهاتف','phone','tel',c.phone||''),
- field('التخصص / المجموعة','specialty','text',c.specialty||''),
- field('الملاحظات','notes','text',c.notes||'',null,false)
- ],d=>{if(id)Object.assign(c,d);else db.coaches.push({id:uid(),...d,advances:[],rewards:[],deductions:[]});save()});
-}
-
-/* إضافة حركة مالية مرتبطة بالاشتراك */
-function addFinance(data){db.finance.push({id:uid(),...data})}
-function openSubscription(id=null,presetPlayerId=''){
- let s=db.subs.find(x=>x.id==id)||{};
- let selectedPlayer=s.playerId||presetPlayerId||'';
- let fields=[
-  field('اللاعب','playerId','select',selectedPlayer,db.players.map(p=>({value:p.id,label:p.name+' — '+p.phone}))),
-  field('الكابتن المسؤول','coachId','select',s.coachId||db.players.find(p=>p.id==selectedPlayer)?.coachId||'',[{value:'',label:'اختر الكابتن'},...db.coaches.map(c=>({value:c.id,label:c.name}))],false),
-  field('نوع الاشتراك','type','select',s.type||'شهري',['شهري','3 شهور','6 شهور','سنوي','خاص'].map(x=>({value:x,label:x}))),
-  field('تاريخ البداية','start','date',s.start||today()),
-  field('تاريخ الانتهاء','end','date',s.end||''),
-  field('قيمة الاشتراك (ج.م)','amount','number',s.amount||'0'),
-  field('المبلغ المدفوع الآن (ج.م)','payment','number','0',null,false)
- ];
- openForm(id?'تعديل الاشتراك':'اشتراك لاعب جديد',fields,d=>{
-  let p=db.players.find(x=>x.id==d.playerId);
-  if(!p){alert('اختار لاعباً صحيحاً');return}
-  let amount=Number(d.amount)||0,payment=Number(d.payment)||0;
-  if(amount<0||payment<0||payment>amount-(Number(s.paid)||0)){alert('راجع قيمة الاشتراك والدفعة الجديدة');return}
-  let coachId=d.coachId?Number(d.coachId):'';
-  p.coachId=coachId;
-  if(id){
-   let oldAmount=Number(s.amount)||0;
-   if(amount<Number(s.paid||0)){alert('لا يمكن جعل قيمة الاشتراك أقل من المبلغ المدفوع');return}
-   Object.assign(s,{playerId:Number(d.playerId),coachId,type:d.type,start:d.start,end:d.end,amount,paid:Number(s.paid||0),payments:s.payments||[]});
-  }else{
-   s={id:uid(),playerId:Number(d.playerId),coachId,type:d.type,start:d.start,end:d.end,amount,paid:0,remaining:amount,payments:[],created:today()};
-   db.subs.push(s);
-  }
-  if(payment>0){
-   s.paid=(Number(s.paid)||0)+payment;
-   s.remaining=Math.max(0,amount-s.paid);
-   s.paymentStatus=s.remaining===0?'مدفوع':s.paid>0?'مدفوع جزئياً':'غير مدفوع';
-   s.payments=s.payments||[];
-   s.payments.push({id:uid(),date:today(),amount:payment});
-   addFinance({date:today(),type:'income',category:'دفعة اشتراك',description:'دفعة اشتراك '+p.name,amount:payment,playerId:p.id,subscriptionId:s.id});
-  }else{
-   s.remaining=Math.max(0,amount-(Number(s.paid)||0));
-   s.paymentStatus=s.remaining===0?'مدفوع':s.paid>0?'مدفوع جزئياً':'غير مدفوع';
-  }
-  save();
- });
-}
-
-function addSubscriptionPayment(id){
- let s=db.subs.find(x=>x.id==id);if(!s)return;
- let amount=Number(prompt('اكتب قيمة الدفعة الجديدة (ج.م):',''));
- if(!Number.isFinite(amount)||amount<=0)return;
- if(amount>s.remaining){alert('الدفعة أكبر من المبلغ المتبقي');return}
- let p=db.players.find(x=>x.id==s.playerId);
- s.paid=(Number(s.paid)||0)+amount;
- s.remaining=Math.max(0,Number(s.amount)-s.paid);
- s.paymentStatus=s.remaining===0?'مدفوع':'مدفوع جزئياً';
- s.payments=s.payments||[];
- s.payments.push({id:uid(),date:today(),amount});
- addFinance({date:today(),type:'income',category:'دفعة اشتراك',description:'دفعة اشتراك '+(p?.name||''),amount,playerId:s.playerId,subscriptionId:s.id});
- save();
-}
-function subscriptionPaymentHistory(id){
- let s=db.subs.find(x=>x.id==id);if(!s)return;
- $('historyContent').innerHTML=`
- <div class="payment-summary">
- <div><small>قيمة الاشتراك</small><strong>${money(s.amount)}</strong></div>
- <div><small>إجمالي المدفوع</small><strong>${money(s.paid||0)}</strong></div>
- <div><small>المتبقي</small><strong>${money(s.remaining??s.amount)}</strong></div>
- </div>
- <div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>قيمة الدفعة</th></tr></thead><tbody>
- ${(s.payments||[]).map(x=>`<tr><td>${esc(x.date)}</td><td>${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="2" class="empty">لا توجد دفعات مسجلة</td></tr>'}
- </tbody></table></div>`;
- openModal('historyModal');
-}
-
-function openIncome(id=null){
- let x=db.finance.find(v=>v.id==id)||{};
- openForm(id?'تعديل حركة مالية':'تسجيل حركة مالية',[
- field('نوع الحركة','type','select',x.type||'income',[{value:'income',label:'دخل'},{value:'expense',label:'مصروف'}]),
- field('التصنيف','category','text',x.category||''),
- field('البيان','description','text',x.description||''),
- field('المبلغ (ج.م)','amount','number',x.amount||''),
- field('التاريخ','date','date',x.date||today())
- ],d=>{d.amount=Number(d.amount);if(id)Object.assign(x,d);else addFinance(d);save()});
-}
-
-function openProduct(id=null){
- let p=db.products.find(x=>x.id==id)||{};
- openForm(id?'تعديل منتج':'إضافة منتج للمخزون',[
- field('اسم المنتج','name','text',p.name||''),
- field('النوع','category','select',p.category||'مشروبات',['مشروبات','أطعمة','أدوات رياضية','ملابس','أخرى'].map(x=>({value:x,label:x}))),
- field('سعر البيع','price','number',p.price||''),
- field('سعر التكلفة','cost','number',p.cost||'0'),
- field('الكمية بالمخزون','stock','number',p.stock??'0')
- ],d=>{d.price=Number(d.price);d.cost=Number(d.cost);d.stock=Number(d.stock);if(id)Object.assign(p,d);else db.products.push({id:uid(),...d});save()});
-}
-
-function openSale(){
- if(!db.products.length){alert('أضف منتجاً للمخزون أولاً');return}
- openForm('تسجيل عملية بيع',[
- field('المنتج','productId','select','',db.products.map(p=>({value:p.id,label:p.name+' — المتاح '+p.stock}))),
- field('الكمية','qty','number','1'),
- field('التاريخ','date','date',today())
- ],d=>{
-  let p=db.products.find(x=>x.id==d.productId),q=Number(d.qty);
-  if(!p||q<1||q>p.stock){alert('راجع المنتج والكمية المتاحة');return}
-  p.stock-=q;let total=q*p.price;
-  db.sales.push({id:uid(),productId:p.id,qty:q,date:d.date,total});
-  addFinance({date:d.date,type:'income',category:'مبيعات '+p.category,description:'بيع '+p.name,amount:total});
-  save();
- });
-}
-
-/* حسابات الكباتن: مستحقات ومكافآت وسلف وخصومات */
-function coachAccountAction(id,type){
- let c=db.coaches.find(x=>x.id==id);if(!c)return;
- let labels={salary:'مستحقات الكابتن',reward:'مكافأة',advance:'سلفة',deduction:'خصم'};
- let amount=Number(prompt('اكتب المبلغ:',''));
- if(!Number.isFinite(amount)||amount<=0)return;
- let note=prompt('البيان أو السبب:','')||labels[type];
- let entry={id:uid(),date:today(),amount,note,type};
- c.accounts=c.accounts||[];
- c.accounts.push(entry);
- let financeType=(type==='advance'||type==='reward'||type==='salary')?'expense':'expense';
- addFinance({date:today(),type:financeType,category:labels[type],description:labels[type]+' - '+c.name+' - '+note,amount,coachId:c.id});
- save();
- showCoachSheet(id);
-}
-function coachTotals(c){
- let a=c.accounts||[];
- let total=a.reduce((sum,x)=>sum+(x.type==='salary'||x.type==='reward'?x.amount:x.type==='advance'?-x.amount:-x.amount),0);
- return total;
-}
-function showCoachSheet(id){
- let c=db.coaches.find(x=>x.id==id);if(!c)return;
- let ps=db.players.filter(p=>p.coachId==id),accounts=c.accounts||[];
- let salary=accounts.filter(x=>x.type==='salary').reduce((a,x)=>a+x.amount,0);
- let rewards=accounts.filter(x=>x.type==='reward').reduce((a,x)=>a+x.amount,0);
- let advances=accounts.filter(x=>x.type==='advance').reduce((a,x)=>a+x.amount,0);
- let deductions=accounts.filter(x=>x.type==='deduction').reduce((a,x)=>a+x.amount,0);
- let net=salary+rewards-advances-deductions;
- $('coachSheet').innerHTML=`
- <div class="card-head"><h2>شيت الكابتن: ${esc(c.name)}</h2><button class="btn secondary small" onclick="renderCoaches()">رجوع للتحديث</button></div>
- <p class="muted">التخصص: ${esc(c.specialty)} — الهاتف: ${esc(c.phone)} — عدد اللاعبين: ${ps.length}</p>
- <div class="payment-summary">
- <div><small>المستحقات</small><strong>${money(salary)}</strong></div>
- <div><small>المكافآت</small><strong>${money(rewards)}</strong></div>
- <div><small>السلف</small><strong>${money(advances)}</strong></div>
- <div><small>الخصومات</small><strong>${money(deductions)}</strong></div>
- <div><small>صافي الحساب</small><strong>${money(net)}</strong></div>
- </div>
- <div class="actions" style="margin:12px 0">
- <button class="btn small" onclick="coachAccountAction(${id},'salary')">＋ مستحقات</button>
- <button class="btn small" onclick="coachAccountAction(${id},'reward')">＋ مكافأة</button>
- <button class="btn secondary small" onclick="coachAccountAction(${id},'advance')">＋ سلفة</button>
- <button class="btn danger small" onclick="coachAccountAction(${id},'deduction')">＋ خصم</button>
- </div>
- <h3>كشف حساب الكابتن</h3>
- <div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody>
- ${accounts.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${({salary:'مستحقات',reward:'مكافأة',advance:'سلفة',deduction:'خصم'})[x.type]}</td><td>${esc(x.note)}</td><td>${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد حركات حسابات لهذا الكابتن</td></tr>'}
- </tbody></table></div>
- <h3 style="margin-top:20px">اللاعبون التابعون للكابتن</h3>
- <div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الهاتف</th><th>الباركود</th><th>حالة الاشتراك</th><th>فتح الملف</th></tr></thead><tbody>
- ${ps.map(p=>{let s=currentSub(p.id);return `<tr><td>${esc(p.name)}</td><td>${esc(p.phone)}</td><td>${esc(p.barcode)}</td><td>${s?statusOf(s):'لا يوجد اشتراك'}</td><td><button class="btn secondary small" onclick="openPlayer(${p.id})">فتح ملف اللاعب</button></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">لا يوجد لاعبون تابعون لهذا الكابتن</td></tr>'}
- </tbody></table></div>`;
-}
-
-function del(type,id){
- if(!confirm('هل أنت متأكد من الحذف؟'))return;
- if(type==='player'){db.players=db.players.filter(x=>x.id!=id);db.subs=db.subs.filter(x=>x.playerId!=id)}
- if(type==='coach'){db.coaches=db.coaches.filter(x=>x.id!=id)}
- if(type==='sub')db.subs=db.subs.filter(x=>x.id!=id);
- if(type==='finance')db.finance=db.finance.filter(x=>x.id!=id);
- if(type==='product')db.products=db.products.filter(x=>x.id!=id);
- if(type==='sale'){
-  let s=db.sales.find(x=>x.id==id);
-  if(s){let p=db.products.find(x=>x.id==s.productId);if(p)p.stock+=s.qty;db.sales=db.sales.filter(x=>x.id!=id)}
- }
- save();
-}
-
-function renderPlayers(){
- let q=($('playerSearch')?.value||'').toLowerCase();
- $('playersTable').innerHTML=db.players.filter(p=>[p.name,p.phone,p.barcode].join(' ').toLowerCase().includes(q)).map(p=>{
-  let s=currentSub(p.id);
-  return `<tr><td>${esc(p.name)}</td><td>${esc(p.barcode)}</td><td>${esc(p.phone)}</td><td>${esc(coachName(p.coachId))}</td><td>${s?statusOf(s):'<span class="badge bad">لا يوجد</span>'}</td><td><div class="actions"><button class="btn secondary small" onclick="openPlayer(${p.id})">تعديل</button><button class="btn secondary small" onclick="openSubscription(null,${p.id})">اشتراك</button><button class="btn danger small" onclick="del('player',${p.id})">حذف</button></div></td></tr>`
- }).join('')||'<tr><td colspan="6" class="empty">لا يوجد لاعبون</td></tr>';
-}
-
-function renderCoaches(){
- let q=($('coachSearch')?.value||'').toLowerCase();
- $('coachesTable').innerHTML=db.coaches.filter(c=>(c.name||'').toLowerCase().includes(q)).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.specialty)}</td><td>${esc(c.phone)}</td><td>${db.players.filter(p=>p.coachId==c.id).length}</td><td><div class="actions"><button class="btn secondary small" onclick="showCoachSheet(${c.id})">عرض الشيت والحسابات</button><button class="btn secondary small" onclick="openCoach(${c.id})">تعديل</button><button class="btn danger small" onclick="del('coach',${c.id})">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا يوجد كباتن</td></tr>';
-}
-
-function renderSubs(){
- let active=0,expired=0,soon=0;
- db.subs.forEach(s=>{let d=daysLeft(s.end);if(d<0)expired++;else{active++;if(d<=7)soon++}});
- $('subTotal').textContent=db.subs.length;$('subActive').textContent=active;$('subExpired').textContent=expired;$('subSoon').textContent=soon;
- $('subsTable').innerHTML=db.subs.map(s=>{
-  let d=daysLeft(s.end);
-  if(s.paid==null)s.paid=0;
-  if(s.remaining==null)s.remaining=Math.max(0,(Number(s.amount)||0)-s.paid);
-  return `<tr><td>${esc(playerName(s.playerId))}</td><td>${esc(coachName(s.coachId||db.players.find(p=>p.id==s.playerId)?.coachId))}</td><td>${esc(s.type)}</td><td>${esc(s.start)}</td><td>${esc(s.end)}</td><td>${money(s.amount)}</td><td>${money(s.paid)}</td><td>${money(s.remaining)}</td><td>${statusOf(s)}<br><small>${esc(s.paymentStatus||'غير مدفوع')}</small></td><td><div class="actions"><button class="btn secondary small" onclick="openSubscription(${s.id})">تعديل</button><button class="btn small" onclick="addSubscriptionPayment(${s.id})">إضافة دفعة</button><button class="btn secondary small" onclick="subscriptionPaymentHistory(${s.id})">سجل الدفعات</button><button class="btn danger small" onclick="del('sub',${s.id})">حذف</button></div></td></tr>`;
- }).join('')||'<tr><td colspan="10" class="empty">لا توجد اشتراكات</td></tr>';
-}
-
-function scanBarcode(){
- let code=$('barcodeInput').value.trim(),p=db.players.find(x=>x.barcode===code),box=$('scanResult');box.classList.add('show');
- if(!p){box.innerHTML='<h3>لم يتم العثور على لاعب</h3><p>تأكد من رقم الباركود أو سجّل اللاعب أولاً.</p>';return}
- let s=currentSub(p.id);
- box.innerHTML=`<h3>${esc(p.name)}</h3><div class="resultgrid"><div class="resultitem"><small>رقم الهاتف</small>${esc(p.phone)}</div><div class="resultitem"><small>الكابتن</small>${esc(coachName(p.coachId))}</div><div class="resultitem"><small>رقم العضوية</small>${esc(p.barcode)}</div><div class="resultitem"><small>الاشتراك</small>${s?esc(s.type):'لا يوجد اشتراك'}</div><div class="resultitem"><small>تاريخ الانتهاء</small>${s?esc(s.end):'—'}</div><div class="resultitem"><small>حالة السداد</small>${s?esc(s.paymentStatus||'غير محدد'):'—'}</div><div class="resultitem"><small>المتبقي</small>${s?money(s.remaining??s.amount):'—'}</div><div class="resultitem"><small>حالة العضوية</small>${s?(daysLeft(s.end)<0?'منتهي':'نشط'):'غير مشترك'}</div></div><div class="actions" style="margin-top:12px"><button class="btn secondary small" onclick="openPlayer(${p.id})">تعديل ملف اللاعب</button><button class="btn small" onclick="openSubscription(null,${p.id})">تجديد الاشتراك</button></div>`;
-}
-
-async function startCamera(){
- let video=$('camera');
- if(!('BarcodeDetector'in window)){alert('المتصفح لا يدعم قراءة الباركود بالكاميرا. استخدم قارئ باركود أو اكتب الرقم.');return}
- try{
-  let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-  video.srcObject=stream;video.style.display='block';await video.play();
-  let detector=new BarcodeDetector();
-  let scan=async()=>{
-   if(video.srcObject){
-    try{let codes=await detector.detect(video);if(codes.length){$('barcodeInput').value=codes[0].rawValue;stream.getTracks().forEach(t=>t.stop());video.style.display='none';scanBarcode();return}}catch(e){}
-    requestAnimationFrame(scan);
-   }
-  };scan();
- }catch(e){alert('تعذر تشغيل الكاميرا. اسمح للموقع باستخدام الكاميرا وتأكد من فتحه عبر HTTPS.')}
-}
-
-function renderFinance(){
- let f=$('financeFilter')?.value||'all';
- let rows=db.finance.filter(x=>f==='all'||x.type===f);
- $('financeTable').innerHTML=rows.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<tr><td>${esc(x.date)}</td><td>${x.type==='income'?'دخل':'مصروف'}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${money(x.amount)}</td><td><div class="actions"><button class="btn secondary small" onclick="openIncome(${x.id})">تعديل</button><button class="btn danger small" onclick="del('finance',${x.id})">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد حركات مالية</td></tr>';
- let d=today(),m=d.slice(0,7),y=d.slice(0,4);
- let sum=arr=>arr.reduce((a,x)=>a+(x.type==='income'?Number(x.amount):-Number(x.amount)),0);
- $('incomeDay').textContent=money(sum(db.finance.filter(x=>x.date===d)));
- $('incomeMonth').textContent=money(sum(db.finance.filter(x=>(x.date||'').startsWith(m))));
- $('incomeYear').textContent=money(sum(db.finance.filter(x=>(x.date||'').startsWith(y))));
- $('netIncome').textContent=money(sum(db.finance));
-}
-
-function renderProducts(){
- $('productsTable').innerHTML=db.products.filter(p=>(p.name||'').toLowerCase().includes(($('productSearch')?.value||'').toLowerCase())).map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td>${money(p.cost)}</td><td>${p.stock}</td><td><div class="actions"><button class="btn secondary small" onclick="openProduct(${p.id})">تعديل</button><button class="btn danger small" onclick="del('product',${p.id})">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات</td></tr>';
- $('salesTable').innerHTML=db.sales.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(db.products.find(p=>p.id==s.productId)?.name||'منتج محذوف')}</td><td>${s.qty}</td><td>${money(s.total)}</td><td><button class="btn danger small" onclick="del('sale',${s.id})">حذف البيع</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد مبيعات</td></tr>';
-}
-
-function renderDashboard(){
- $('sPlayers').textContent=db.players.length;$('sCoaches').textContent=db.coaches.length;
- $('sActive').textContent=db.subs.filter(s=>daysLeft(s.end)>=0).length;
- $('sToday').textContent=money(db.finance.filter(x=>x.date===today()&&x.type==='income').reduce((a,x)=>a+Number(x.amount),0));
- $('recentPlayers').innerHTML=db.players.slice(-5).reverse().map(p=>{let s=currentSub(p.id);return `<tr><td>${esc(p.name)}</td><td>${esc(coachName(p.coachId))}</td><td>${esc(p.phone)}</td><td>${s?statusOf(s):'—'}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">لم يتم تسجيل لاعبين بعد</td></tr>';
- let exp=db.subs.filter(s=>daysLeft(s.end)>=0&&daysLeft(s.end)<=7);
- $('expiryAlerts').innerHTML=exp.length?exp.map(s=>`<p>⚠ ${esc(playerName(s.playerId))} — متبقي ${daysLeft(s.end)} يوم</p>`).join(''):'لا توجد اشتراكات تنتهي خلال 7 أيام.';
-}
-function renderAll(){renderDashboard();renderPlayers();renderCoaches();renderSubs();renderFinance();renderProducts()}
-
-function exportData(){
- let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='thai-fit-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);
-}
-function importData(e){
- let file=e.target.files[0];if(!file)return;
- let r=new FileReader();
- r.onload=()=>{try{let x=JSON.parse(r.result);db={...blank(),...x};save();alert('تم استيراد النسخة الاحتياطية')}catch(err){alert('ملف النسخة الاحتياطية غير صالح')}};
- r.readAsText(file);
-}
-function resetData(){if(confirm('سيتم حذف كل بيانات هذا المتصفح. هل أنت متأكد؟')){db=blank();save();closeModal('settingsModal')}}
-$('year').textContent=new Date().getFullYear();
-$('barcodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')scanBarcode()});
-renderAll();
-</script>
-</body>
-</html>
+function openModal(id){$(id).classList.add('show')}function closeModal(id){$(id).classList.remove('show')}
+function field(label,name,type='text',value='',opts=null,required=true){let input='';if(type==='select')input=`<select name="${name}" ${required?'required':''}>${(opts||[]).map(o=>`<option value="${esc(o.value)}" ${String(o.value)===String(value)?'selected':''}>${esc(o.label)}</option>`).join('')}</select>`;else input=`<input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='number'?'step="any" min="0"':''}>`;return `<div class="field"><label>${label}</label>${input}</div>`}
+function openForm(title,fields,onSave){$('modalTitle').textContent=title;let form=$('editForm');form.innerHTML=fields.join('')+`<div class="field full actions"><button class="btn" type="submit">حفظ البيانات</button><button class="btn secondary" type="button" onclick="closeModal('editModal')">إلغاء</button></div>`;form.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(form).entries());let result=onSave(d);if(result!==false){closeModal('editModal');save()}};openModal('editModal')}
+function quick(t){closeModal('quickModal');({player:openPlayer,coach:openCoach,sub:openSubscription,income:openIncome,product:openProduct,sale:openSale})[t]()}
+function openPlayer(id=null){let p=db.players.find(x=>x.id==id)||{};openForm(id?'تعديل بيانات اللاعب':'تسجيل لاعب جديد',[field('اسم اللاعب','name','text',p.name||''),field('رقم الهاتف','phone','tel',p.phone||'',null,false),field('العمر','age','number',p.age||'',null,false),field('الباركود / رقم العضوية','barcode','text',p.barcode||('TF'+String(uid()).slice(-8))),field('الكابتن المسؤول','coachId','select',p.coachId||'',[{value:'',label:'اختر الكابتن'},...db.coaches.map(c=>({value:c.id,label:c.name}))],false),field('ملاحظات','notes','text',p.notes||'',null,false)],d=>{if(id)Object.assign(p,d,{age:Number(d.age)||0});else db.players.push({id:uid(),...d,age:Number(d.age)||0,created:today()})})}
+function openCoach(id=null){let c=db.coaches.find(x=>x.id==id)||{};openForm(id?'تعديل الكابتن':'إضافة كابتن',[field('اسم الكابتن','name','text',c.name||''),field('رقم الهاتف','phone','tel',c.phone||'',null,false),field('التخصص / المجموعة','specialty','text',c.specialty||'',null,false),field('المرتب / الاتفاق الشهري','salary','number',c.salary||0,null,false),field('ملاحظات','notes','text',c.notes||'',null,false)],d=>{d.salary=Number(d.salary)||0;if(id)Object.assign(c,d);else db.coaches.push({id:uid(),...d})})}
+function addFinance({date=today(),type='income',category='اشتراك لاعب',description='',amount=0,source='',sourceId=null}){db.finance.push({id:uid(),date,type,category,description,amount:Number(amount)||0,source,sourceId})}
+function syncLegacySubscriptionFinance(s,p){/* Keep old historical finance rows untouched; only new collected payments create income. */}
+function openSubscription(id=null,presetPlayerId=''){let s=db.subs.find(x=>x.id==id)||{},selected=s.playerId||presetPlayerId||'',player=db.players.find(p=>p.id==selected),coach=s.coachId??player?.coachId??'',paid=Number(s.paid)||0;
+let fields=[field('اللاعب','playerId','select',selected,db.players.map(p=>({value:p.id,label:p.name+' — '+p.phone}))),field('الكابتن المسؤول عن الاشتراك','coachId','select',coach,[{value:'',label:'اختر الكابتن'},...db.coaches.map(c=>({value:c.id,label:c.name}))],false),field('نوع الاشتراك','type','select',s.type||'شهري',['شهري','3 شهور','6 شهور','سنوي','خاص'].map(x=>({value:x,label:x}))),field('تاريخ البداية','start','date',s.start||today()),field('تاريخ الانتهاء','end','date',s.end||''),field('قيمة الاشتراك (ج.م)','amount','number',s.amount??''),field('إجمالي المدفوع حتى الآن (ج.م)','paid','number',s.paid??0)];
+openForm(id?'تعديل الاشتراك':'اشتراك لاعب جديد',fields,d=>{let p=db.players.find(x=>x.id==d.playerId);if(!p){alert('اختار لاعباً صحيحاً');return false}let amount=Number(d.amount),newPaid=Number(d.paid);if(!Number.isFinite(amount)||!Number.isFinite(newPaid)||amount<0||newPaid<0||newPaid>amount){alert('راجع قيمة الاشتراك والمدفوع؛ المدفوع لا يمكن أن يتجاوز قيمة الاشتراك.');return false}
+let oldPaid=Number(s.paid)||0,diff=newPaid-oldPaid;if(id&&diff<0){alert('لا يمكن تقليل إجمالي المدفوع من شاشة التعديل حتى لا تتعارض الخزينة. استخدم سجل الدفعات أو راجع الحركة المالية المرتبطة.');return false}let data={playerId:Number(d.playerId),coachId:d.coachId?Number(d.coachId):'',type:d.type,start:d.start,end:d.end,amount,paid:newPaid,remaining:amount-newPaid,paymentStatus:newPaid===0?'غير مدفوع':newPaid>=amount?'مدفوع بالكامل':'مدفوع جزئياً'};
+if(id){Object.assign(s,data);s.payments=s.payments||[]}else{s={id:uid(),...data,created:today(),payments:[]};db.subs.push(s)}
+if(diff>0){s.payments.push({id:uid(),date:today(),amount:diff,note:'دفعة مسجلة'});addFinance({date:today(),type:'income',category:'دفعة اشتراك',description:'تحصيل اشتراك '+p.name,amount:diff,source:'subscription-payment',sourceId:s.id})}
+s.remaining=amount-newPaid;s.paymentStatus=newPaid===0?'غير مدفوع':newPaid>=amount?'مدفوع بالكامل':'مدفوع جزئياً';
+})}function addPayment(id){let s=db.subs.find(x=>x.id==id);if(!s)return;let due=Math.max(0,Number(s.amount)-Number(s.paid||0));if(due<=0){alert('الاشتراك مدفوع بالكامل');return}openForm('تسجيل دفعة جديدة — المتبقي '+money(due),[field('مبلغ الدفعة','amount','number',''),field('تاريخ الدفع','date','date',today()),field('ملاحظات','note','text','',null,false)],d=>{let amount=Number(d.amount);if(!Number.isFinite(amount)||amount<=0||amount>due){alert('أدخل مبلغاً أكبر من صفر ولا يتجاوز المتبقي.');return false}s.paid=(Number(s.paid)||0)+amount;s.remaining=Number(s.amount)-s.paid;s.paymentStatus=s.remaining===0?'مدفوع بالكامل':'مدفوع جزئياً';s.payments=s.payments||[];s.payments.push({id:uid(),date:d.date,amount,note:d.note||''});addFinance({date:d.date,type:'income',category:'دفعة اشتراك',description:'تحصيل اشتراك '+playerName(s.playerId),amount,source:'subscription-payment',sourceId:s.id})})}
+function paymentHistory(id){let s=db.subs.find(x=>x.id==id);if(!s)return;let rows=(s.payments||[]).map(p=>`<tr><td>${esc(p.date)}</td><td>${money(p.amount)}</td><td>${esc(p.note||'—')}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">لا توجد دفعات مسجلة.</td></tr>';let body=`<div class="payment-summary"><div><small>قيمة الاشتراك</small><strong>${money(s.amount)}</strong></div><div><small>المدفوع</small><strong>${money(s.paid)}</strong></div><div><small>المتبقي</small><strong>${money(s.remaining??(s.amount-s.paid))}</strong></div></div><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المبلغ</th><th>ملاحظات</th></tr></thead><tbody>${rows}</tbody></table></div>`;$('modalTitle').textContent='سجل دفعات '+playerName(s.playerId);let form=$('editForm');form.onsubmit=null;form.innerHTML=`<div class="field full">${body}</div><div class="field full actions" style="margin-top:14px"><button type="button" class="btn" onclick="closeModal('editModal')">إغلاق</button></div>`;openModal('editModal')}
+function openCoachMove(id=null,coachId=''){let x=db.coachMoves.find(m=>m.id==id)||{};openForm(id?'تعديل حركة الكابتن':'إضافة حركة مالية للكابتن',[field('الكابتن','coachId','select',x.coachId||coachId,db.coaches.map(c=>({value:c.id,label:c.name}))),field('نوع الحركة','type','select',x.type||'due',[{value:'due',label:'مستحق / مرتب'},{value:'bonus',label:'مكافأة'},{value:'advance',label:'سحب / سلفة'},{value:'paid',label:'قبض / صرف للكابتن'},{value:'deduct',label:'خصم'}]),field('المبلغ (ج.م)','amount','number',x.amount||''),field('التاريخ','date','date',x.date||today()),field('البيان','note','text',x.note||'',null,false)],d=>{let amount=Number(d.amount);if(!amount||amount<0){alert('أدخل مبلغاً صحيحاً');return false}d.coachId=Number(d.coachId);d.amount=amount;if(id)Object.assign(x,d);else db.coachMoves.push({id:uid(),...d})})}
+function coachTotals(id){let a=db.coachMoves.filter(x=>x.coachId==id),sum=t=>a.filter(x=>x.type===t).reduce((n,x)=>n+Number(x.amount||0),0);let due=sum('due'),bonus=sum('bonus'),advance=sum('advance'),paid=sum('paid'),deduct=sum('deduct');return{due,bonus,advance,paid,deduct,balance:due+bonus-advance-paid-deduct}}
+function showCoachSheet(id){let c=db.coaches.find(x=>x.id==id);if(!c)return;let ps=db.players.filter(p=>p.coachId==id),t=coachTotals(id),moves=db.coachMoves.filter(x=>x.coachId==id).sort((a,b)=>b.date.localeCompare(a.date));$('coachSheet').innerHTML=`<div class="card-head"><h2>شيت الكابتن: ${esc(c.name)}</h2><div class="actions"><button class="btn small" onclick="openCoachMove(null,${id})">＋ حركة مالية</button><button class="btn secondary small" onclick="printCoach(${id})">طباعة</button></div></div><p class="muted">التخصص: ${esc(c.specialty)} — الهاتف: ${esc(c.phone)} — اللاعبون: ${ps.length}</p><div class="payment-summary"><div><small>المستحقات + المكافآت</small><strong>${money(t.due+t.bonus)}</strong></div><div><small>السلف والقبض والخصومات</small><strong>${money(t.advance+t.paid+t.deduct)}</strong></div><div><small>صافي الرصيد</small><strong>${money(t.balance)}</strong></div></div><h3>اللاعبون التابعون للكابتن</h3><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الهاتف</th><th>الباركود</th><th>الاشتراك</th></tr></thead><tbody>${ps.map(p=>{let s=currentSub(p.id);return `<tr><td>${esc(p.name)}</td><td>${esc(p.phone)}</td><td>${esc(p.barcode)}</td><td>${s?statusOf(s):'لا يوجد'}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">لا يوجد لاعبون تابعون لهذا الكابتن</td></tr>'}</tbody></table></div><h3 style="margin-top:18px">الحركات المالية</h3><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>البيان</th><th>المبلغ</th><th>إجراءات</th></tr></thead><tbody>${moves.map(m=>`<tr><td>${esc(m.date)}</td><td>${coachMoveLabel(m.type)}</td><td>${esc(m.note)}</td><td>${money(m.amount)}</td><td><button class="btn secondary small" onclick="openCoachMove(${m.id})">تعديل</button><button class="btn danger small" onclick="deleteCoachMove(${m.id})">حذف</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد حركات</td></tr>'}</tbody></table></div>`}function coachMoveLabel(t){return({due:'مستحق / مرتب',bonus:'مكافأة',advance:'سحب / سلفة',paid:'قبض / صرف',deduct:'خصم'})[t]||t}
+function deleteCoachMove(id){if(confirm('حذف الحركة المالية للكابتن؟')){db.coachMoves=db.coachMoves.filter(x=>x.id!=id);save();let c=$('coachSheet').dataset.coach;if(c)showCoachSheet(c)}}
+function renderCoachAccounts(){$('coachAccountsTable').innerHTML=db.coaches.map(c=>{let t=coachTotals(c.id);return `<tr><td>${esc(c.name)}</td><td>${money(t.due)}</td><td>${money(t.bonus)}</td><td>${money(t.advance)}</td><td>${money(t.paid)}</td><td>${money(t.deduct)}</td><td class="${t.balance>=0?'balance-positive':'balance-negative'}">${money(t.balance)}</td><td><div class="actions"><button class="btn secondary small" onclick="showCoachSheet(${c.id});showPage('coaches')">كشف الحساب</button><button class="btn small" onclick="openCoachMove(null,${c.id})">＋ حركة</button></div></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">لا يوجد كباتن</td></tr>';$('coachMovesTable').innerHTML=db.coachMoves.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(coachName(m.coachId))}</td><td>${coachMoveLabel(m.type)}</td><td>${esc(m.note)}</td><td>${money(m.amount)}</td><td><button class="btn secondary small" onclick="openCoachMove(${m.id})">تعديل</button><button class="btn danger small" onclick="deleteCoachMove(${m.id})">حذف</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد حركات</td></tr>'}
+function exportCoachCSV(){let rows=[['الكابتن','المستحقات','المكافآت','السلف','المقبوض','الخصومات','الرصيد'],...db.coaches.map(c=>{let t=coachTotals(c.id);return[c.name,t.due,t.bonus,t.advance,t.paid,t.deduct,t.balance]})];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');downloadBlob(csv,'thai-fit-coach-accounts-'+today()+'.csv','text/csv;charset=utf-8')}
+function printCoach(id){showCoachSheet(id);window.print()}
+function openIncome(id=null){let x=db.finance.find(v=>v.id==id)||{};if(id&&x.source){alert('هذه الحركة مرتبطة بتحصيل اشتراك أو بيع؛ عدّلها من سجلها الأصلي حتى لا تتعارض الحسابات.');return}openForm(id?'تعديل حركة مالية':'تسجيل حركة مالية',[field('نوع الحركة','type','select',x.type||'income',[{value:'income',label:'دخل'},{value:'expense',label:'مصروف'}]),field('التصنيف','category','text',x.category||'عام'),field('البيان','description','text',x.description||'',null,false),field('المبلغ (ج.م)','amount','number',x.amount||''),field('التاريخ','date','date',x.date||today())],d=>{d.amount=Number(d.amount);if(d.amount<0){alert('المبلغ لا يمكن أن يكون سالباً');return false}if(id)Object.assign(x,d);else db.finance.push({id:uid(),...d})})}
+function openProduct(id=null){let p=db.products.find(x=>x.id==id)||{};openForm(id?'تعديل منتج':'إضافة منتج للمخزون',[field('اسم المنتج','name','text',p.name||''),field('النوع','category','select',p.category||'مشروبات',['مشروبات','أطعمة','أدوات رياضية','ملابس','أخرى'].map(x=>({value:x,label:x}))),field('الباركود','barcode','text',p.barcode||'',null,false),field('سعر البيع','price','number',p.price||''),field('سعر التكلفة','cost','number',p.cost||'0'),field('الكمية بالمخزون','stock','number',p.stock??'0')],d=>{d.price=Number(d.price);d.cost=Number(d.cost);d.stock=Number(d.stock);if(id)Object.assign(p,d);else db.products.push({id:uid(),...d})})}
+function openSale(){if(!db.products.length){alert('أضف منتجاً للمخزون أولاً');return}openForm('تسجيل عملية بيع',[field('المنتج','productId','select','',db.products.map(p=>({value:p.id,label:p.name+' — المتاح '+p.stock}))),field('الكمية','qty','number','1'),field('التاريخ','date','date',today())],d=>{let p=db.products.find(x=>x.id==d.productId),q=Number(d.qty);if(!p||q<1||q>p.stock){alert('راجع المنتج والكمية المتاحة');return false}p.stock-=q;let total=q*p.price,sale={id:uid(),productId:p.id,qty:q,date:d.date,total};db.sales.push(sale);addFinance({date:d.date,type:'income',category:'مبيعات '+p.category,description:'بيع '+p.name,amount:total,source:'sale',sourceId:sale.id})})}
+function deleteSale(id){let s=db.sales.find(x=>x.id==id);if(!s)return;if(!confirm('سيتم إعادة الكمية للمخزون وعكس إيراد البيع. متابعة؟'))return;let p=db.products.find(x=>x.id==s.productId);if(p)p.stock=Number(p.stock||0)+Number(s.qty||0);db.finance=db.finance.filter(f=>!(f.source==='sale'&&f.sourceId==id));db.sales=db.sales.filter(x=>x.id!=id);save()}function del(type,id){if(type==='finance'){let f=db.finance.find(x=>x.id==id);if(f?.source){alert('لا يمكن حذف حركة مرتبطة باشتراك أو بيع من هنا. استخدم إدارة الاشتراك أو عكس عملية البيع.');return}}if(!confirm('هل أنت متأكد من الحذف؟'))return;if(type==='player'){db.players=db.players.filter(x=>x.id!=id);/* preserve subscription and financial history */}if(type==='coach'){db.coaches=db.coaches.filter(x=>x.id!=id);db.players.forEach(p=>{if(p.coachId==id)p.coachId=''});db.subs.forEach(s=>{if(s.coachId==id)s.coachId=''})}if(type==='sub'){let s=db.subs.find(x=>x.id==id);if(s&&(Number(s.paid)>0||(s.payments||[]).length)){alert('لا يمكن حذف اشتراك له دفعات محصلة حتى لا تضيع السجلات المالية.');return}db.subs=db.subs.filter(x=>x.id!=id)}if(type==='finance')db.finance=db.finance.filter(x=>x.id!=id);if(type==='product')db.products=db.products.filter(x=>x.id!=id);save()}
+function renderPlayers(){let q=($('playerSearch')?.value||'').toLowerCase();$('playersTable').innerHTML=db.players.filter(p=>[p.name,p.phone,p.barcode].join(' ').toLowerCase().includes(q)).map(p=>{let s=currentSub(p.id);return `<tr><td>${esc(p.name)}</td><td>${esc(p.barcode)}</td><td>${esc(p.phone)}</td><td>${esc(coachName(p.coachId))}</td><td>${s?statusOf(s):'<span class="badge bad">لا يوجد</span>'}</td><td><div class="actions"><button class="btn secondary small" onclick="openPlayer(${p.id})">تعديل</button><button class="btn secondary small" onclick="openSubscription(null,${p.id})">اشتراك</button><button class="btn danger small" onclick="del('player',${p.id})">حذف</button></div></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">لا يوجد لاعبون</td></tr>'}
+function renderCoaches(){let q=($('coachSearch')?.value||'').toLowerCase();$('coachesTable').innerHTML=db.coaches.filter(c=>c.name.toLowerCase().includes(q)).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.specialty)}</td><td>${esc(c.phone)}</td><td>${db.players.filter(p=>p.coachId==c.id).length}</td><td><div class="actions"><button class="btn secondary small" onclick="showCoachSheet(${c.id});$('coachSheet').dataset.coach=${c.id}">عرض الشيت</button><button class="btn secondary small" onclick="openCoach(${c.id})">تعديل</button><button class="btn danger small" onclick="del('coach',${c.id})">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا يوجد كباتن</td></tr>'}
+function renderSubs(){let active=0,expired=0,debt=0;db.subs.forEach(s=>{let d=daysLeft(s.end);if(d<0)expired++;else active++;debt+=Math.max(0,Number(s.amount||0)-Number(s.paid||0))});$('subTotal').textContent=db.subs.length;$('subActive').textContent=active;$('subExpired').textContent=expired;$('subDebt').textContent=money(debt);$('subsTable').innerHTML=db.subs.map(s=>{let d=daysLeft(s.end),remaining=Math.max(0,Number(s.amount||0)-Number(s.paid||0)),status=remaining===0?'مدفوع بالكامل':s.paid>0?'مدفوع جزئياً':'غير مدفوع';return `<tr><td>${esc(playerName(s.playerId))}</td><td>${esc(coachName(s.coachId??db.players.find(p=>p.id==s.playerId)?.coachId))}</td><td>${esc(s.type)}</td><td>${esc(s.start)}</td><td>${esc(s.end)}</td><td>${money(s.amount)}</td><td>${money(s.paid||0)}</td><td>${money(remaining)}</td><td>${remaining===0?'<span class="badge">مدفوع بالكامل</span>':s.paid>0?'<span class="badge warn">جزئي</span>':'<span class="badge bad">غير مدفوع</span>'} ${statusOf(s)}</td><td><div class="actions"><button class="btn good small" onclick="addPayment(${s.id})">＋ دفعة</button><button class="btn secondary small" onclick="paymentHistory(${s.id})">سجل الدفعات</button><button class="btn secondary small" onclick="openSubscription(${s.id})">تعديل</button><button class="btn danger small" onclick="del('sub',${s.id})">حذف</button></div></td></tr>`}).join('')||'<tr><td colspan="10" class="empty">لا توجد اشتراكات</td></tr>'}function renderDebts(){let q=($('debtSearch')?.value||'').trim().toLowerCase(),rows=db.subs.map(s=>({s,p:db.players.find(p=>p.id==s.playerId),remaining:Math.max(0,Number(s.amount||0)-Number(s.paid||0))})).filter(x=>x.remaining>0&&x.p&&[x.p.name,x.p.phone].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.remaining-a.remaining);let total=rows.reduce((n,x)=>n+x.remaining,0);$('debtPlayersCount').textContent=rows.length;$('debtTotal').textContent=money(total);$('debtsTable').innerHTML=rows.map(({s,p,remaining})=>{let last=(s.payments||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];return `<tr><td>${esc(p.name)}</td><td>${esc(p.phone||'—')}</td><td>${esc(coachName(s.coachId??p.coachId))}</td><td>${money(s.amount)}</td><td>${money(s.paid||0)}</td><td class="balance-negative">${money(remaining)}</td><td>${last?esc(last.date)+' — '+money(last.amount):'لم يسدد بعد'}</td><td><div class="actions"><button class="btn good small" onclick="addPayment(${s.id})">＋ تسجيل سداد</button><button class="btn secondary small" onclick="paymentHistory(${s.id})">سجل الدفعات</button></div></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">لا توجد مديونيات مفتوحة حالياً. كل الاشتراكات مسددة بالكامل.</td></tr>'}
+function scanBarcode(){let code=$('barcodeInput').value.trim(),p=db.players.find(x=>x.barcode===code),box=$('scanResult');box.classList.add('show');if(!p){box.innerHTML='<h3>لم يتم العثور على لاعب</h3><p>تأكد من رقم الباركود أو سجّل اللاعب أولاً.</p>';return}let s=currentSub(p.id),remaining=s?Math.max(0,(+s.amount||0)-(+s.paid||0)):0;box.innerHTML=`<h3>${esc(p.name)}</h3><div class="resultgrid"><div class="resultitem"><small>رقم الهاتف</small>${esc(p.phone)}</div><div class="resultitem"><small>الكابتن</small>${esc(coachName(p.coachId))}</div><div class="resultitem"><small>رقم العضوية</small>${esc(p.barcode)}</div><div class="resultitem"><small>الاشتراك</small>${s?esc(s.type):'لا يوجد'}</div><div class="resultitem"><small>تاريخ الانتهاء</small>${s?esc(s.end):'—'}</div><div class="resultitem"><small>الحالة / المتبقي</small>${s?(daysLeft(s.end)<0?'منتهي':'متبقي '+daysLeft(s.end)+' يوم'):'غير مشترك'}</div><div class="resultitem"><small>مدفوع / متبقي مالي</small>${s?money(s.paid)+' / '+money(remaining):'—'}</div></div><div class="actions" style="margin-top:12px"><button class="btn secondary small" onclick="openPlayer(${p.id})">تعديل ملف اللاعب</button><button class="btn small" onclick="openSubscription(null,${p.id})">تجديد الاشتراك</button></div>`}
+async function startCamera(){let video=$('camera');if(!('BarcodeDetector'in window)){alert('المتصفح لا يدعم قراءة الباركود بالكاميرا. استخدم قارئ باركود أو اكتب الرقم.');return}try{let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});video.srcObject=stream;video.style.display='block';await video.play();let detector=new BarcodeDetector();let scan=async()=>{if(video.srcObject){try{let codes=await detector.detect(video);if(codes.length){$('barcodeInput').value=codes[0].rawValue;stream.getTracks().forEach(t=>t.stop());video.style.display='none';scanBarcode();return}}catch(e){}requestAnimationFrame(scan)}};scan()}catch(e){alert('تعذر تشغيل الكاميرا. اسمح للموقع باستخدام الكاميرا وافتحه عبر HTTPS أو localhost.')}}function renderFinance(){let f=$('financeFilter')?.value||'all',rows=db.finance.filter(x=>f==='all'||x.type===f);$('financeTable').innerHTML=rows.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<tr><td>${esc(x.date)}</td><td>${x.type==='income'?'دخل':'مصروف'}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${money(x.amount)}</td><td>${x.source?'<span class="muted">مرتبط بسجل أصلي</span>':`<button class="btn secondary small" onclick="openIncome(${x.id})">تعديل</button><button class="btn danger small" onclick="del('finance',${x.id})">حذف</button>`}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد حركات مالية</td></tr>';let d=today(),m=d.slice(0,7),y=d.slice(0,4),sum=a=>a.reduce((n,x)=>n+(x.type==='income'?Number(x.amount):-Number(x.amount)),0);$('incomeDay').textContent=money(sum(db.finance.filter(x=>x.date===d)));$('incomeMonth').textContent=money(sum(db.finance.filter(x=>(x.date||'').startsWith(m))));$('incomeYear').textContent=money(sum(db.finance.filter(x=>(x.date||'').startsWith(y))));$('netIncome').textContent=money(sum(db.finance))}
+function renderProducts(){$('productsTable').innerHTML=db.products.filter(p=>(p.name||'').toLowerCase().includes(($('productSearch')?.value||'').toLowerCase())).map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${esc(p.barcode)}</td><td>${money(p.price)}</td><td>${money(p.cost)}</td><td>${p.stock}</td><td><div class="actions"><button class="btn secondary small" onclick="openProduct(${p.id})">تعديل</button><button class="btn danger small" onclick="del('product',${p.id})">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد منتجات</td></tr>';$('salesTable').innerHTML=db.sales.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(db.products.find(p=>p.id==s.productId)?.name||'منتج محذوف')}</td><td>${s.qty}</td><td>${money(s.total)}</td><td><button class="btn danger small" onclick="deleteSale(${s.id})">حذف البيع وعكسه</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد مبيعات</td></tr>'}
+function renderDashboard(){$('sPlayers').textContent=db.players.length;$('sCoaches').textContent=db.coaches.length;$('sActive').textContent=db.subs.filter(s=>daysLeft(s.end)>=0).length;$('sToday').textContent=money(db.finance.filter(x=>x.date===today()&&x.type==='income').reduce((a,x)=>a+Number(x.amount),0));$('recentPlayers').innerHTML=db.players.slice(-5).reverse().map(p=>{let s=currentSub(p.id);return `<tr><td>${esc(p.name)}</td><td>${esc(coachName(p.coachId))}</td><td>${esc(p.phone)}</td><td>${s?statusOf(s):'—'}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">لم يتم تسجيل لاعبين بعد</td></tr>';let exp=db.subs.filter(s=>daysLeft(s.end)>=0&&daysLeft(s.end)<=7);$('expiryAlerts').innerHTML=exp.length?exp.map(s=>`<p>⚠ ${esc(playerName(s.playerId))} — متبقي ${daysLeft(s.end)} يوم</p>`).join(''):'لا توجد اشتراكات تنتهي خلال 7 أيام.'}function renderAll(){renderDashboard();renderPlayers();renderCoaches();renderSubs();renderDebts();renderFinance();renderProducts();renderCoachAccounts()}
+function downloadBlob(content,name,type){let blob=new Blob([content],{type}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportData(){downloadBlob(JSON.stringify(db,null,2),'thai-fit-backup-'+today()+'.json','application/json')}
+function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||!Array.isArray(x.players)||!Array.isArray(x.coaches)||!Array.isArray(x.subs))throw Error();if(!confirm('سيتم استبدال البيانات الحالية بالنسخة الاحتياطية. متابعة؟'))return;db={...blank(),...x,settings:{...blank().settings,...(x.settings||{})},coachMoves:Array.isArray(x.coachMoves)?x.coachMoves:[]};save();alert('تم استيراد النسخة الاحتياطية')}catch(err){alert('ملف النسخة الاحتياطية غير صالح')}};r.readAsText(file);e.target.value=''}
+function resetData(){if(confirm('سيتم حذف كل بيانات الأكاديمية من هذا المتصفح. هل أنت متأكد؟')){db=blank();save();closeModal('settingsModal');logout()}}
+$('credentialsForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(d.oldPassword!==db.settings.password){alert('كلمة المرور الحالية غير صحيحة');return}if(!d.username.trim()||!d.newPassword){alert('أدخل اسم المستخدم وكلمة المرور');return}db.settings.username=d.username.trim();db.settings.password=d.newPassword;save();e.target.reset();alert('تم تغيير بيانات الدخول بنجاح')});
+$('year').textContent=new Date().getFullYear();$('barcodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')scanBarcode()});renderAll();
+</script></body></html>
