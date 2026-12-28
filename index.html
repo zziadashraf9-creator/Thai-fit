@@ -413,4 +413,147 @@ $('barcodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')scanBarcode(
 renderAll();
 </script>
 </body>
-</html>
+</html><style>
+.payment-summary{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+ margin:12px 0;
+}
+.payment-summary div{
+ background:#202026;
+ border:1px solid #393940;
+ border-radius:10px;
+ padding:12px;
+}
+.payment-summary small{display:block;color:#aaa;margin-bottom:7px}
+.payment-summary strong{font-size:18px}
+.payment-history{margin-top:15px}
+@media(max-width:560px){
+ .payment-summary{grid-template-columns:1fr}
+}
+</style>
+
+<script>
+/* Thai-fit: subscription payment extension */
+
+(function(){
+
+ const oldOpenSubscription = window.openSubscription;
+
+ window.openSubscription = function(id=null,presetPlayerId=''){
+
+  let s = db.subs.find(x=>x.id==id)||{};
+  let selectedPlayer = s.playerId||presetPlayerId||'';
+  let paid = Number(s.paid||0);
+
+  let fields = [
+   field('اللاعب','playerId','select',selectedPlayer,
+    db.players.map(p=>({value:p.id,label:p.name+' — '+p.phone}))),
+   field('نوع الاشتراك','type','select',s.type||'شهري',
+    ['شهري','3 شهور','6 شهور','سنوي','خاص'].map(x=>({value:x,label:x}))),
+   field('تاريخ البداية','start','date',s.start||today()),
+   field('تاريخ الانتهاء','end','date',s.end||''),
+   field('قيمة الاشتراك','amount','number',s.amount||''),
+   field('المبلغ المدفوع','paid','number',paid)
+  ];
+
+  openForm(id?'تعديل الاشتراك':'اشتراك جديد',fields,d=>{
+
+   let p=db.players.find(x=>x.id==d.playerId);
+   if(!p){alert('اختار لاعب صحيح');return}
+
+   let amount=Number(d.amount)||0;
+   let newPaid=Number(d.paid)||0;
+
+   if(amount<0||newPaid<0||newPaid>amount){
+    alert('راجع قيمة الاشتراك والمبلغ المدفوع');
+    return;
+   }
+
+   let oldPaid=Number(s.paid||0);
+   let difference=newPaid-oldPaid;
+
+   let data={
+    playerId:Number(d.playerId),
+    coachId:p.coachId||'',
+    type:d.type,
+    start:d.start,
+    end:d.end,
+    amount:amount,
+    paid:newPaid,
+    remaining:amount-newPaid,
+    paymentStatus:newPaid>=amount?'مدفوع':
+      newPaid>0?'مدفوع جزئياً':'غير مدفوع'
+   };
+
+   if(id){
+    Object.assign(s,data);
+   }else{
+    db.subs.push({id:uid(),...data,created:today(),payments:[]});
+    s=db.subs[db.subs.length-1];
+   }
+
+   if(difference!==0){
+    db.finance.push({
+     id:uid(),
+     date:today(),
+     type:difference>0?'income':'expense',
+     category:'دفعة اشتراك',
+     description:'دفعة اشتراك '+p.name,
+     amount:Math.abs(difference),
+     playerId:p.id,
+     subscriptionId:s.id
+    });
+
+    s.payments=s.payments||[];
+    if(difference>0){
+     s.payments.push({date:today(),amount:difference});
+    }
+   }
+
+   p.coachId=data.coachId;
+   save();
+  });
+ };
+
+ window.subscriptionPaymentHistory=function(id){
+  let s=db.subs.find(x=>x.id==id);
+  if(!s)return;
+
+  let history=(s.payments||[]).map(x=>
+   '<tr><td>'+esc(x.date)+'</td><td>'+money(x.amount)+'</td></tr>'
+  ).join('');
+
+  alert(
+   'قيمة الاشتراك: '+money(s.amount)+
+   '\nالمدفوع: '+money(s.paid)+
+   '\nالباقي: '+money(s.remaining)+
+   '\nالحالة: '+(s.paymentStatus||'غير محدد')+
+   '\nعدد الدفعات: '+(s.payments||[]).length
+  );
+ };
+
+ const oldRenderSubs=window.renderSubs;
+
+ window.renderSubs=function(){
+  oldRenderSubs();
+  document.querySelectorAll('#subsTable tr').forEach(row=>{
+   if(row.cells.length<8)return;
+   let name=row.cells[0].textContent;
+   let s=db.subs.find(x=>playerName(x.playerId)===name&&
+    x.start===row.cells[3].textContent&&
+    x.end===row.cells[4].textContent);
+   if(!s)return;
+
+   let payment=
+    '<br><small>القيمة: '+money(s.amount)+
+    ' | المدفوع: '+money(s.paid||0)+
+    ' | الباقي: '+money(s.remaining??s.amount)+'</small>';
+
+   row.cells[6].innerHTML+=payment;
+  });
+ };
+
+})();
+</script>
