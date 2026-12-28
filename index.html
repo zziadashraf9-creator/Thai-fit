@@ -1,407 +1,416 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
 <title>Thai-fit | إدارة الأكاديمية</title>
 <style>
+:root{--bg:#0b0b0d;--panel:#151518;--panel2:#1d1d22;--line:#303036;--red:#ed242b;--red2:#a90f18;--text:#f5f5f6;--muted:#a6a6ad;--green:#27c17e;--gold:#e5b64b}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
-header{background:#111827;color:white;padding:22px;text-align:center}
-header h1{margin:0;color:#f5bd32;font-size:28px}
-header p{margin:8px 0 0;color:#ddd}
-.container{max-width:1100px;margin:25px auto;padding:15px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-button{border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-weight:bold}
-nav button{background:#e2e8f0;color:#263449}
-nav button.active,.primary{background:#e5ad25;color:#111}
-.card{background:white;padding:20px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 12px #0000000d}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.stat{text-align:center;background:white;padding:20px;border-radius:12px}
-.stat strong{display:block;font-size:30px;color:#d49b12;margin-top:10px}
-h2{margin-top:0}
-input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ddd;border-radius:8px;font-size:15px}
-label{font-weight:bold}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:5px 15px}
-.form-action{grid-column:1/-1}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{padding:12px;border-bottom:1px solid #eee;text-align:right}
-th{background:#f7f7f7}
-.table-wrap{overflow-x:auto}
-.danger{background:#fee2e2;color:#b91c1c;padding:8px 12px}
-.success{color:#16803c;font-weight:bold}
-.muted{color:#777}
-.section{display:none}
-.section.active{display:block}
-footer{text-align:center;padding:25px;color:#777}
-@media(max-width:600px){
-.container{padding:10px}
-header h1{font-size:23px}
-nav button{flex:1;padding:10px 5px;font-size:13px}
-.card{padding:14px}
+body{margin:0;background:radial-gradient(ellipse at top right,#261014 0,#0b0b0d 42%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 20px #ed242b30}
+button:active{transform:scale(.97)}
+header{position:sticky;top:0;z-index:5;background:#101013ed;backdrop-filter:blur(14px);border-bottom:1px solid #3a2024;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:23px;font-weight:900;color:var(--red);letter-spacing:.4px}
+.brand small{display:block;font-size:11px;color:#bbb;font-weight:400;margin-top:4px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid #3c3033;background:#211518;color:#ffb7b9;padding:8px 12px;border-radius:30px;font-size:12px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 70px)}
+aside{padding:20px 14px;border-left:1px solid var(--line);background:#10101399}
+.nav-title{color:#777;font-size:11px;margin:10px 12px 12px}
+nav{display:grid;gap:7px}
+.navbtn{width:100%;text-align:right;border:1px solid transparent;background:transparent;color:#c7c7cc;padding:13px 14px;border-radius:12px;display:flex;gap:11px;align-items:center}
+.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#451217,#241114);border-color:#70232a;color:white}
+.navbtn .ico{width:24px;text-align:center;font-size:17px}
+main{padding:24px;min-width:0}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.pagehead h1{margin:0;font-size:24px}
+.sub{color:var(--muted);font-size:13px;margin-top:7px}
+.btn{border:0;border-radius:10px;padding:11px 16px;color:white;background:linear-gradient(135deg,var(--red),var(--red2));font-weight:700}
+.btn.secondary{background:#29292f;border:1px solid #414149;color:#eee}
+.btn.ghost{background:transparent;border:1px solid #45454d;color:#ddd}
+.btn.danger{background:#45171b;border:1px solid #8d282e;color:#ffb6b8}
+.btn.small{padding:7px 10px;font-size:12px;border-radius:8px}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.stat,.card{background:linear-gradient(145deg,#1a1a1f,#121215);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0003}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#ed242b13;left:-25px;top:-30px}
+.stat .label{color:var(--muted);font-size:13px}
+.stat .num{font-size:29px;font-weight:900;margin-top:10px}
+.stat .hint{font-size:11px;color:#999;margin-top:6px}
+.two{grid-template-columns:1.2fr .8fr}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h2{font-size:17px;margin:0 0 16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick button{background:#211417;border:1px solid #512027;color:#f5d9da;padding:16px;border-radius:12px;text-align:right}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px 13px;text-align:right;border-bottom:1px solid #29292f;font-size:13px;white-space:nowrap}
+th{color:#ff9da1;background:#211417;font-weight:700}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#ffffff08}
+.muted{color:var(--muted)}
+.empty{text-align:center;color:#999;padding:24px}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;color:#c9c9ce}
+.field input,.field select,.field textarea{width:100%;background:#0e0e11;color:#f4f4f5;border:1px solid #393940;border-radius:9px;padding:11px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed242b1c}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.badge{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;background:#202b25;color:#70e0a8}
+.badge.bad{background:#39191c;color:#ff9ca1}
+.badge.warn{background:#382b15;color:#f0ca70}
+.plus{width:28px;height:28px;border-radius:50%;background:var(--red);color:white;border:0;font-size:20px;line-height:1;display:inline-grid;place-items:center;margin-right:7px}
+.search{max-width:300px;background:#0e0e11;border:1px solid #393940;color:white;padding:10px 12px;border-radius:9px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.show{display:flex}
+.dialog{width:min(620px,100%);max-height:90vh;overflow:auto;background:#17171c;border:1px solid #4b3034;border-radius:18px;padding:20px;box-shadow:0 25px 80px #000a;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dialoghead h2{margin:0;font-size:19px}
+.close{border:0;background:#29292f;color:#ddd;border-radius:8px;padding:7px 11px}
+.notice{border:1px solid #624c23;background:#2a2112;color:#f1d18b;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.8;margin-bottom:16px}
+.barcodebox{display:flex;gap:9px;flex-wrap:wrap}
+.barcodebox input{flex:1;min-width:190px;background:#0e0e11;color:white;border:1px solid #444;border-radius:10px;padding:13px}
+.result{margin-top:16px;padding:18px;border-radius:14px;background:#111;border:1px solid #393940;display:none}
+.result.show{display:block}
+.result h3{margin:0 0 10px;color:#ff696f}
+.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.resultitem{background:#1c1c22;padding:12px;border-radius:9px}
+.resultitem small{display:block;color:#999;margin-bottom:6px}
+.footer{text-align:center;color:#666;padding:24px;font-size:11px}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+aside{border-left:0;border-bottom:1px solid var(--line);padding:8px 12px;position:sticky;top:65px;z-index:4;background:#101013f5}
+nav{display:flex;overflow:auto}
+.navbtn{width:auto;white-space:nowrap;padding:10px 12px}
+.nav-title{display:none}
+main{padding:16px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+header{padding:12px}
+.brand{font-size:19px}
+.stats{gap:9px}
+.stat{padding:13px}
+.stat .num{font-size:23px}
+.two,.three{grid-template-columns:1fr}
+.fieldgrid{grid-template-columns:1fr}
+.quick{grid-template-columns:1fr 1fr}
+.pagehead h1{font-size:20px}
 }
 </style>
 </head>
 <body>
-
 <header>
-<h1>🏆 Thai-fit Academy</h1>
-<p>نظام إدارة الأكاديمية</p>
+<div class="brand">THAI-FIT <small>ACADEMY MANAGEMENT SYSTEM</small></div>
+<div class="header-actions"><span class="pill">● النظام المحلي</span><button class="btn small" onclick="openModal('settingsModal')">الإعدادات ⚙</button></div>
 </header>
-
-<div class="container">
-
+<div class="layout">
+<aside>
+<div class="nav-title">القائمة الرئيسية</div>
 <nav>
-<button class="active" onclick="showSection('home',this)">الرئيسية</button>
-<button onclick="showSection('students',this)">الطلاب</button>
-<button onclick="showSection('trainers',this)">المدربون</button>
-<button onclick="showSection('subscriptions',this)">الاشتراكات</button>
-<button onclick="showSection('attendance',this)">الحضور والغياب</button>
+<button class="navbtn active" data-page="dashboard"><span class="ico">▦</span>الرئيسية</button>
+<button class="navbtn" data-page="players"><span class="ico">🥋</span>اللاعبون</button>
+<button class="navbtn" data-page="coaches"><span class="ico">🏅</span>الكباتن</button>
+<button class="navbtn" data-page="subscriptions"><span class="ico">🪪</span>الاشتراكات</button>
+<button class="navbtn" data-page="barcode"><span class="ico">▥</span>فحص الباركود</button>
+<button class="navbtn" data-page="finance"><span class="ico">📊</span>الحسابات والدخل</button>
+<button class="navbtn" data-page="store"><span class="ico">🛍</span>البار والمبيعات</button>
 </nav>
-
-<section id="home" class="section active">
-<div class="card">
-<h2>مرحباً بك في Thai-fit 👋</h2>
-<p>نظام متكامل لتنظيم وإدارة الأكاديمية والطلاب والمدربين.</p>
+</aside>
+<main>
+<section class="page active" id="dashboard">
+<div class="pagehead"><div><h1>لوحة التحكم</h1><div class="sub">ملخص الأكاديمية وحركة اليوم</div></div><button class="btn" onclick="openModal('quickModal')">＋ إضافة سريعة</button></div>
+<div class="grid stats">
+<div class="stat"><div class="label">إجمالي اللاعبين</div><div class="num" id="sPlayers">0</div><div class="hint">كل اللاعبين المسجلين</div></div>
+<div class="stat"><div class="label">الكباتن</div><div class="num" id="sCoaches">0</div><div class="hint">عدد الكباتن المسجلين</div></div>
+<div class="stat"><div class="label">اشتراكات نشطة</div><div class="num" id="sActive">0</div><div class="hint">حتى تاريخ اليوم</div></div>
+<div class="stat"><div class="label">دخل اليوم</div><div class="num" id="sToday">0 ج.م</div><div class="hint">من تسجيلات الدخل والمبيعات</div></div>
 </div>
-<div class="stats">
-<div class="stat">👨‍🎓 الطلاب<strong id="studentCount">0</strong></div>
-<div class="stat">🥋 المدربون<strong id="trainerCount">0</strong></div>
-<div class="stat">💳 الاشتراكات<strong id="subscriptionCount">0</strong></div>
-<div class="stat">✅ الحضور<strong id="attendanceCount">0</strong></div>
+<div class="grid two">
+<div class="card"><div class="card-head"><h2>الوصول السريع</h2></div><div class="quick">
+<button onclick="openPlayer()">＋ تسجيل لاعب</button><button onclick="openCoach()">＋ إضافة كابتن</button><button onclick="openSubscription()">＋ اشتراك جديد</button><button onclick="showPage('barcode')">▥ فحص باركود</button><button onclick="openIncome()">＋ تسجيل دخل</button><button onclick="openProduct()">＋ إضافة منتج</button>
+</div></div>
+<div class="card"><div class="card-head"><h2>تنبيهات الاشتراكات</h2></div><div id="expiryAlerts" class="muted">لا توجد تنبيهات.</div></div>
 </div>
+<div class="card" style="margin-top:14px"><div class="card-head"><h2>آخر اللاعبين المسجلين</h2><button class="btn secondary small" onclick="showPage('players')">عرض الكل</button></div><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الكابتن</th><th>الهاتف</th><th>الاشتراك</th></tr></thead><tbody id="recentPlayers"></tbody></table></div></div>
+</section>
+<section class="page" id="players">
+<div class="pagehead"><div><h1>اللاعبون</h1><div class="sub">ملف مستقل لكل لاعب مع إمكانية التعديل الكامل</div></div><button class="btn" onclick="openPlayer()">＋ إضافة لاعب</button></div>
+<div class="card"><div class="card-head"><h2>سجل اللاعبين</h2><input class="search" id="playerSearch" placeholder="ابحث بالاسم أو الهاتف أو الباركود" oninput="renderPlayers()"></div><div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الكود / الباركود</th><th>الهاتف</th><th>الكابتن</th><th>الاشتراك</th><th>إجراءات</th></tr></thead><tbody id="playersTable"></tbody></table></div></div>
+</section>
+<section class="page" id="coaches">
+<div class="pagehead"><div><h1>الكباتن</h1><div class="sub">شيت شامل لكل الكباتن وملف منفصل لكل كابتن</div></div><button class="btn" onclick="openCoach()">＋ إضافة كابتن</button></div>
+<div class="card"><div class="card-head"><h2>كل الكباتن</h2><input class="search" id="coachSearch" placeholder="ابحث عن كابتن" oninput="renderCoaches()"></div><div class="tablewrap"><table><thead><tr><th>الكابتن</th><th>التخصص</th><th>الهاتف</th><th>عدد اللاعبين</th><th>إجراءات</th></tr></thead><tbody id="coachesTable"></tbody></table></div></div>
+<div class="card" id="coachSheet" style="margin-top:14px"><h2>شيت الكابتن</h2><div class="muted">اضغط «عرض الشيت» بجوار أي كابتن لعرض لاعبيه.</div></div>
+</section><section class="page" id="subscriptions">
+<div class="pagehead"><div><h1>الاشتراكات</h1><div class="sub">تسجيل الاشتراك وربطه بالكابتن تلقائياً من ملف اللاعب</div></div><button class="btn" onclick="openSubscription()">＋ اشتراك جديد</button></div>
+<div class="grid stats">
+<div class="stat"><div class="label">إجمالي الاشتراكات</div><div class="num" id="subTotal">0</div></div>
+<div class="stat"><div class="label">نشطة</div><div class="num" id="subActive">0</div></div>
+<div class="stat"><div class="label">منتهية</div><div class="num" id="subExpired">0</div></div>
+<div class="stat"><div class="label">تنتهي خلال 7 أيام</div><div class="num" id="subSoon">0</div></div>
+</div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الكابتن</th><th>نوع الاشتراك</th><th>البداية</th><th>النهاية</th><th>المتبقي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="subsTable"></tbody></table></div></div>
 </section>
 
-<section id="students" class="section">
-<div class="card">
-<h2>➕ تسجيل طالب جديد</h2>
-<form id="studentForm">
-<div>
-<label>اسم الطالب</label>
-<input id="studentName" required placeholder="اسم الطالب">
-</div>
-<div>
-<label>رقم الهاتف</label>
-<input id="studentPhone" type="tel" required placeholder="رقم الهاتف">
-</div>
-<div>
-<label>العمر</label>
-<input id="studentAge" type="number" min="1" required placeholder="العمر">
-</div>
-<div>
-<label>نوع الاشتراك</label>
-<select id="studentPlan">
-<option>شهري</option>
-<option>ربع سنوي</option>
-<option>سنوي</option>
-</select>
-</div>
-<div class="form-action">
-<button class="primary">حفظ الطالب</button>
-</div>
-</form>
-</div>
-<div class="card">
-<h2>قائمة الطلاب</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>الاسم</th><th>الهاتف</th><th>العمر</th><th>الاشتراك</th><th>حذف</th></tr></thead>
-<tbody id="studentsList"></tbody>
-</table>
-</div>
-</div>
+<section class="page" id="barcode">
+<div class="pagehead"><div><h1>فحص الباركود</h1><div class="sub">امسح الباركود أو اكتب الرقم لمعرفة حالة اشتراك اللاعب</div></div></div>
+<div class="card"><h2>البحث عن لاعب</h2><div class="barcodebox"><input id="barcodeInput" placeholder="امسح الباركود هنا أو اكتب الرقم..." autocomplete="off"><button class="btn" onclick="scanBarcode()">فحص الاشتراك</button><button class="btn secondary" onclick="startCamera()">📷 الكاميرا</button></div><div id="scanResult" class="result"></div><video id="camera" playsinline style="display:none;width:100%;max-width:420px;margin-top:14px;border-radius:12px"></video><div class="sub">يمكن استخدام قارئ باركود USB/Bluetooth؛ غالباً يعمل كلوحة مفاتيح ويكتب الرقم في الخانة.</div></div>
 </section>
 
-<section id="trainers" class="section">
-<div class="card">
-<h2>➕ إضافة مدرب</h2>
-<form id="trainerForm">
-<div>
-<label>اسم المدرب</label>
-<input id="trainerName" required placeholder="اسم المدرب">
+<section class="page" id="finance">
+<div class="pagehead"><div><h1>الحسابات والدخل</h1><div class="sub">تسجيل الإيرادات والمصروفات وعرض اليومي والشهري والسنوي</div></div><button class="btn" onclick="openIncome()">＋ حركة مالية</button></div>
+<div class="grid stats">
+<div class="stat"><div class="label">دخل اليوم</div><div class="num" id="incomeDay">0</div></div>
+<div class="stat"><div class="label">دخل الشهر</div><div class="num" id="incomeMonth">0</div></div>
+<div class="stat"><div class="label">دخل السنة</div><div class="num" id="incomeYear">0</div></div>
+<div class="stat"><div class="label">صافي الرصيد الكلي</div><div class="num" id="netIncome">0</div></div>
 </div>
-<div>
-<label>رقم الهاتف</label>
-<input id="trainerPhone" required placeholder="رقم الهاتف">
-</div>
-<div>
-<label>التخصص</label>
-<input id="trainerSpecialty" required placeholder="مثال: تايكوندو">
-</div>
-<div class="form-action">
-<button class="primary">حفظ المدرب</button>
-</div>
-</form>
-</div>
-<div class="card">
-<h2>قائمة المدربين</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>الاسم</th><th>الهاتف</th><th>التخصص</th><th>حذف</th></tr></thead>
-<tbody id="trainersList"></tbody>
-</table>
-</div>
-</div>
+<div class="card"><div class="card-head"><h2>سجل الحركات المالية</h2><select id="financeFilter" class="search" onchange="renderFinance()"><option value="all">كل الحركات</option><option value="income">دخل فقط</option><option value="expense">مصروفات فقط</option></select></div><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>البيان</th><th>المبلغ</th><th>إجراءات</th></tr></thead><tbody id="financeTable"></tbody></table></div></div>
 </section>
 
-<section id="subscriptions" class="section">
-<div class="card">
-<h2>💳 تسجيل اشتراك</h2>
-<form id="subscriptionForm">
-<div>
-<label>الطالب</label>
-<select id="subscriptionStudent" required></select>
-</div>
-<div>
-<label>نوع الاشتراك</label>
-<select id="subscriptionType">
-<option value="شهري">شهري</option>
-<option value="ربع سنوي">ربع سنوي</option>
-<option value="سنوي">سنوي</option>
-</select>
-</div>
-<div>
-<label>تاريخ البداية</label>
-<input id="subscriptionStart" type="date" required>
-</div>
-<div>
-<label>تاريخ الانتهاء</label>
-<input id="subscriptionEnd" type="date" required>
-</div>
-<div class="form-action">
-<button class="primary">حفظ الاشتراك</button>
-</div>
-</form>
-</div>
-<div class="card">
-<h2>قائمة الاشتراكات</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>الطالب</th><th>النوع</th><th>البداية</th><th>الانتهاء</th><th>الحالة</th><th>حذف</th></tr></thead>
-<tbody id="subscriptionsList"></tbody>
-</table>
-</div>
-</div>
+<section class="page" id="store">
+<div class="pagehead"><div><h1>البار والمبيعات</h1><div class="sub">المشروبات والأدوات والمخزون وتسجيل البيع</div></div><div class="actions"><button class="btn secondary" onclick="openSale()">＋ تسجيل بيع</button><button class="btn" onclick="openProduct()">＋ إضافة منتج</button></div></div>
+<div class="card"><div class="card-head"><h2>المنتجات والمخزون</h2><input class="search" id="productSearch" placeholder="ابحث عن منتج" oninput="renderProducts()"></div><div class="tablewrap"><table><thead><tr><th>المنتج</th><th>النوع</th><th>سعر البيع</th><th>سعر التكلفة</th><th>الكمية</th><th>إجراءات</th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h2>سجل المبيعات</h2><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>إجراءات</th></tr></thead><tbody id="salesTable"></tbody></table></div></div>
 </section>
-
-<section id="attendance" class="section">
-<div class="card">
-<h2>📋 تسجيل الحضور والغياب</h2>
-<form id="attendanceForm">
-<div>
-<label>الطالب</label>
-<select id="attendanceStudent" required></select>
-</div>
-<div>
-<label>التاريخ</label>
-<input id="attendanceDate" type="date" required>
-</div>
-<div>
-<label>الحالة</label>
-<select id="attendanceStatus">
-<option value="حاضر">حاضر</option>
-<option value="غائب">غائب</option>
-</select>
-</div>
-<div class="form-action">
-<button class="primary">تسجيل الحضور</button>
-</div>
-</form>
-</div>
-<div class="card">
-<h2>سجل الحضور والغياب</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>الطالب</th><th>التاريخ</th><th>الحالة</th><th>حذف</th></tr></thead>
-<tbody id="attendanceList"></tbody>
-</table>
-</div>
-</div>
-</section>
-
+<div class="footer">Thai-fit Academy ©️ <span id="year"></span> — نظام إدارة الأكاديمية</div>
+</main>
 </div>
 
-<footer>
-©️ 2026 Thai-fit Academy | جميع الحقوق محفوظة
-</footer>
+<div class="modal" id="editModal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">إضافة</h2><button class="close" onclick="closeModal('editModal')">✕</button></div><form id="editForm" class="fieldgrid"></form></div></div>
+<div class="modal" id="quickModal"><div class="dialog"><div class="dialoghead"><h2>إضافة سريعة</h2><button class="close" onclick="closeModal('quickModal')">✕</button></div><div class="quick"><button onclick="closeModal('quickModal');openPlayer()">＋ لاعب</button><button onclick="closeModal('quickModal');openCoach()">＋ كابتن</button><button onclick="closeModal('quickModal');openSubscription()">＋ اشتراك</button><button onclick="closeModal('quickModal');openIncome()">＋ دخل</button><button onclick="closeModal('quickModal');openProduct()">＋ منتج</button><button onclick="closeModal('quickModal');openSale()">＋ بيع</button></div></div></div>
+<div class="modal" id="settingsModal"><div class="dialog"><div class="dialoghead"><h2>إعدادات ونسخ احتياطي</h2><button class="close" onclick="closeModal('settingsModal')">✕</button></div><div class="notice">هذه النسخة تحفظ البيانات على نفس المتصفح والجهاز فقط. لا تستخدمها كقاعدة بيانات مشتركة بين عدة أجهزة قبل ربطها بخادم وقاعدة بيانات آمنة.</div><div class="actions"><button class="btn" onclick="exportData()">تنزيل نسخة احتياطية</button><label class="btn secondary">استيراد نسخة<input type="file" accept="application/json" onchange="importData(event)" hidden></label><button class="btn danger" onclick="resetData()">مسح كل البيانات</button></div></div></div>
 
 <script>
-const getData = key => {
-try {
-return JSON.parse(localStorage.getItem(key)) || [];
-} catch {
-return [];
+const DBKEY='thaifit_v1';
+const blank=()=>({players:[],coaches:[],subs:[],finance:[],products:[],sales:[]});
+let db=loadDB();
+function loadDB(){try{return {...blank(),...JSON.parse(localStorage.getItem(DBKEY)||'{}')}}catch(e){return blank()}}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now()+Math.floor(Math.random()*1000);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(Number(n)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+function daysLeft(date){return Math.ceil((new Date(date+'T23:59:59')-new Date())/86400000)}
+function currentSub(playerId){return db.subs.filter(s=>s.playerId==playerId).sort((a,b)=>b.end.localeCompare(a.end))[0]}
+function coachName(id){return db.coaches.find(c=>c.id==id)?.name||'غير محدد'}
+function playerName(id){return db.players.find(p=>p.id==id)?.name||'لاعب محذوف'}
+function statusOf(s){let d=daysLeft(s.end);return d<0?'<span class="badge bad">منتهي</span>':d<=7?'<span class="badge warn">ينتهي قريباً</span>':'<span class="badge">نشط</span>'}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openModal(id){$(id).classList.add('show')}
+function closeModal(id){$(id).classList.remove('show')}
+function field(label,name,type='text',value='',opts=null,required=true){let input='';if(type==='select')input=`<select name="${name}" ${required?'required':''}>${(opts||[]).map(o=>`<option value="${esc(o.value)}" ${String(o.value)===String(value)?'selected':''}>${esc(o.label)}</option>`).join('')}</select>`;else input=`<input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='number'?'step="any"':''}>`;return `<div class="field"><label>${label}</label>${input}</div>`}
+function openForm(title,fields,onSave){$('modalTitle').textContent=title;const form=$('editForm');form.innerHTML=fields.join('')+`<div class="field full actions"><button class="btn" type="submit">حفظ البيانات</button><button class="btn secondary" type="button" onclick="closeModal('editModal')">إلغاء</button></div>`;form.onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());onSave(data);closeModal('editModal')};openModal('editModal')}function openPlayer(id=null){let p=db.players.find(x=>x.id==id)||{};openForm(id?'تعديل بيانات اللاعب':'تسجيل لاعب جديد',[
+field('اسم اللاعب','name','text',p.name||''),
+field('رقم الهاتف','phone','tel',p.phone||''),
+field('العمر','age','number',p.age||''),
+field('الباركود / رقم العضوية','barcode','text',p.barcode||('TF'+String(uid()).slice(-8))),
+field('الكابتن المسؤول','coachId','select',p.coachId||'',[{value:'',label:'اختر الكابتن'},...db.coaches.map(c=>({value:c.id,label:c.name}))],false),
+field('ملاحظات','notes','text',p.notes||'',null,false)
+],d=>{if(id)Object.assign(p,d,{age:Number(d.age)||0});else db.players.push({id:uid(),...d,age:Number(d.age)||0,created:today()});save()})}
+
+function openCoach(id=null){let c=db.coaches.find(x=>x.id==id)||{};openForm(id?'تعديل الكابتن':'إضافة كابتن',[
+field('اسم الكابتن','name','text',c.name||''),
+field('رقم الهاتف','phone','tel',c.phone||''),
+field('التخصص / المجموعة','specialty','text',c.specialty||''),
+field('ملاحظات','notes','text',c.notes||'',null,false)
+],d=>{if(id)Object.assign(c,d);else db.coaches.push({id:uid(),...d});save()})}
+
+function openSubscription(id=null,presetPlayerId=''){
+let s=db.subs.find(x=>x.id==id)||{};
+let selectedPlayer=s.playerId||presetPlayerId||'';
+let currentCoach=db.players.find(p=>p.id==selectedPlayer)?.coachId||'';
+let fields=[
+field('اللاعب','playerId','select',selectedPlayer,db.players.map(p=>({value:p.id,label:p.name+' — '+p.phone}))),
+field('الكابتن المسؤول','coachId','select',currentCoach,[{value:'',label:'اختر الكابتن'},...db.coaches.map(c=>({value:c.id,label:c.name}))]),
+field('نوع الاشتراك','type','select',s.type||'شهري',['شهري','3 شهور','6 شهور','سنوي','خاص'].map(x=>({value:x,label:x}))),
+field('تاريخ البداية','start','date',s.start||today()),
+field('تاريخ الانتهاء','end','date',s.end||''),
+field('قيمة الاشتراك (ج.م)','amount','number',s.amount||'0')
+];
+openForm(id?'تعديل الاشتراك':'اشتراك لاعب جديد',fields,d=>{
+let p=db.players.find(x=>x.id==d.playerId);
+if(!p){alert('اختار لاعباً صحيحاً');return}
+p.coachId=d.coachId?Number(d.coachId):'';
+if(id)Object.assign(s,{...d,playerId:Number(d.playerId),coachId:p.coachId,amount:Number(d.amount)});
+else db.subs.push({id:uid(),...d,playerId:Number(d.playerId),coachId:p.coachId,amount:Number(d.amount)});
+if(d.amount>0)db.finance.push({id:uid(),date:d.start,type:'income',category:'اشتراك لاعب',description:'اشتراك '+p.name,amount:Number(d.amount),playerId:p.id});
+save()
+})
+}
+
+function openIncome(id=null){let x=db.finance.find(v=>v.id==id)||{};openForm(id?'تعديل حركة مالية':'تسجيل حركة مالية',[
+field('نوع الحركة','type','select',x.type||'income',[{value:'income',label:'دخل'},{value:'expense',label:'مصروف'}]),
+field('التصنيف','category','text',x.category||'اشتراك'),
+field('البيان','description','text',x.description||''),
+field('المبلغ (ج.م)','amount','number',x.amount||''),
+field('التاريخ','date','date',x.date||today())
+],d=>{d.amount=Number(d.amount);if(id)Object.assign(x,d);else db.finance.push({id:uid(),...d});save()})}
+
+function openProduct(id=null){let p=db.products.find(x=>x.id==id)||{};openForm(id?'تعديل منتج':'إضافة منتج للمخزون',[
+field('اسم المنتج','name','text',p.name||''),
+field('النوع','category','select',p.category||'مشروبات',['مشروبات','أطعمة','أدوات رياضية','ملابس','أخرى'].map(x=>({value:x,label:x}))),
+field('سعر البيع','price','number',p.price||''),
+field('سعر التكلفة','cost','number',p.cost||'0'),
+field('الكمية بالمخزون','stock','number',p.stock??'0')
+],d=>{d.price=Number(d.price);d.cost=Number(d.cost);d.stock=Number(d.stock);if(id)Object.assign(p,d);else db.products.push({id:uid(),...d});save()})}
+
+function openSale(){if(!db.products.length){alert('أضف منتجاً للمخزون أولاً');return}
+openForm('تسجيل عملية بيع',[
+field('المنتج','productId','select','',db.products.map(p=>({value:p.id,label:p.name+' — المتاح '+p.stock}))),
+field('الكمية','qty','number','1'),
+field('التاريخ','date','date',today())
+],d=>{
+let p=db.products.find(x=>x.id==d.productId),q=Number(d.qty);
+if(!p||q<1||q>p.stock){alert('راجع المنتج والكمية المتاحة');return}
+p.stock-=q;
+let total=q*p.price;
+db.sales.push({id:uid(),productId:p.id,qty:q,date:d.date,total});
+db.finance.push({id:uid(),date:d.date,type:'income',category:'مبيعات '+p.category,description:'بيع '+p.name,amount:total});
+save()
+})}
+
+function del(type,id){
+if(!confirm('هل أنت متأكد من الحذف؟'))return;
+if(type==='player'){db.players=db.players.filter(x=>x.id!=id);db.subs=db.subs.filter(x=>x.playerId!=id)}
+if(type==='coach'){db.coaches=db.coaches.filter(x=>x.id!=id)}
+if(type==='sub')db.subs=db.subs.filter(x=>x.id!=id);
+if(type==='finance')db.finance=db.finance.filter(x=>x.id!=id);
+if(type==='product')db.products=db.products.filter(x=>x.id!=id);
+if(type==='sale'){
+let s=db.sales.find(x=>x.id==id);
+if(s){let p=db.products.find(x=>x.id==s.productId);if(p)p.stock+=s.qty;db.sales=db.sales.filter(x=>x.id!=id)}
+}
+save()
+}
+
+function renderPlayers(){
+let q=($('playerSearch')?.value||'').toLowerCase();
+$('playersTable').innerHTML=db.players.filter(p=>[p.name,p.phone,p.barcode].join(' ').toLowerCase().includes(q)).map(p=>{
+let s=currentSub(p.id);
+return `<tr><td>${esc(p.name)}</td><td>${esc(p.barcode)}</td><td>${esc(p.phone)}</td><td>${esc(coachName(p.coachId))}</td><td>${s?statusOf(s):'<span class="badge bad">لا يوجد</span>'}</td><td><div class="actions"><button class="btn secondary small" onclick="openPlayer(${p.id})">تعديل</button><button class="btn secondary small" onclick="openSubscription(null,${p.id})">اشتراك</button><button class="btn danger small" onclick="del('player',${p.id})">حذف</button></div></td></tr>`
+}).join('')||'<tr><td colspan="6" class="empty">لا يوجد لاعبون</td></tr>'
+}
+
+function renderCoaches(){
+let q=($('coachSearch')?.value||'').toLowerCase();
+$('coachesTable').innerHTML=db.coaches.filter(c=>c.name.toLowerCase().includes(q)).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.specialty)}</td><td>${esc(c.phone)}</td><td>${db.players.filter(p=>p.coachId==c.id).length}</td><td><div class="actions"><button class="btn secondary small" onclick="showCoachSheet(${c.id})">عرض الشيت</button><button class="btn secondary small" onclick="openCoach(${c.id})">تعديل</button><button class="btn danger small" onclick="del('coach',${c.id})">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا يوجد كباتن</td></tr>'
+}
+
+function showCoachSheet(id){
+let c=db.coaches.find(x=>x.id==id);if(!c)return;
+let ps=db.players.filter(p=>p.coachId==id);
+$('coachSheet').innerHTML=`<div class="card-head"><h2>شيت الكابتن: ${esc(c.name)}</h2><button class="btn secondary small" onclick="showCoachSheet(${id})">تحديث الشيت</button></div><p class="muted">التخصص: ${esc(c.specialty)} — الهاتف: ${esc(c.phone)} — عدد اللاعبين: ${ps.length}</p><div class="tablewrap"><table><thead><tr><th>اللاعب</th><th>الهاتف</th><th>الباركود</th><th>حالة الاشتراك</th><th>تعديل</th></tr></thead><tbody>${ps.map(p=>{let s=currentSub(p.id);return `<tr><td>${esc(p.name)}</td><td>${esc(p.phone)}</td><td>${esc(p.barcode)}</td><td>${s?statusOf(s):'لا يوجد اشتراك'}</td><td><button class="btn secondary small" onclick="openPlayer(${p.id})">فتح ملف اللاعب</button></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">لا يوجد لاعبون تابعون لهذا الكابتن بعد</td></tr>'}</tbody></table></div>`
+}
+
+function renderSubs(){
+let active=0,expired=0,soon=0;
+db.subs.forEach(s=>{let d=daysLeft(s.end);if(d<0)expired++;else{active++;if(d<=7)soon++}});
+$('subTotal').textContent=db.subs.length;
+$('subActive').textContent=active;
+$('subExpired').textContent=expired;
+$('subSoon').textContent=soon;
+$('subsTable').innerHTML=db.subs.map(s=>{
+let d=daysLeft(s.end);
+return `<tr><td>${esc(playerName(s.playerId))}</td><td>${esc(coachName(db.players.find(p=>p.id==s.playerId)?.coachId))}</td><td>${esc(s.type)}</td><td>${esc(s.start)}</td><td>${esc(s.end)}</td><td>${d<0?'منتهي':d+' يوم'}</td><td>${statusOf(s)}</td><td><div class="actions"><button class="btn secondary small" onclick="openSubscription(${s.id})">تعديل</button><button class="btn danger small" onclick="del('sub',${s.id})">حذف</button></div></td></tr>`
+}).join('')||'<tr><td colspan="8" class="empty">لا توجد اشتراكات</td></tr>'
+}
+
+function scanBarcode(){
+let code=$('barcodeInput').value.trim();
+let p=db.players.find(x=>x.barcode===code);
+let box=$('scanResult');box.classList.add('show');
+if(!p){box.innerHTML='<h3>لم يتم العثور على لاعب</h3><p>تأكد من رقم الباركود أو سجّل اللاعب أولاً.</p>';return}
+let s=currentSub(p.id);
+box.innerHTML=`<h3>${esc(p.name)}</h3><div class="resultgrid"><div class="resultitem"><small>رقم الهاتف</small>${esc(p.phone)}</div><div class="resultitem"><small>الكابتن</small>${esc(coachName(p.coachId))}</div><div class="resultitem"><small>رقم العضوية</small>${esc(p.barcode)}</div><div class="resultitem"><small>الاشتراك</small>${s?esc(s.type):'لا يوجد اشتراك'}</div><div class="resultitem"><small>تاريخ الانتهاء</small>${s?esc(s.end):'—'}</div><div class="resultitem"><small>الحالة / المتبقي</small>${s?(daysLeft(s.end)<0?'منتهي منذ '+Math.abs(daysLeft(s.end))+' يوم':daysLeft(s.end)+' يوم متبقي'):'غير مشترك'}</div></div><div class="actions" style="margin-top:12px"><button class="btn secondary small" onclick="openPlayer(${p.id})">تعديل ملف اللاعب</button><button class="btn small" onclick="openSubscription()">تجديد الاشتراك</button></div>`
+}
+
+async function startCamera(){
+let video=$('camera');
+if(!('BarcodeDetector'in window)){alert('المتصفح لا يدعم قراءة الباركود بالكاميرا. استخدم قارئ باركود أو اكتب الرقم.');return}
+try{
+let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+video.srcObject=stream;video.style.display='block';await video.play();
+let detector=new BarcodeDetector();
+let scan=async()=>{
+if(video.srcObject){
+try{
+let codes=await detector.detect(video);
+if(codes.length){
+$('barcodeInput').value=codes[0].rawValue;
+stream.getTracks().forEach(t=>t.stop());
+video.style.display='none';scanBarcode();return
+}
+}catch(e){}
+requestAnimationFrame(scan)
 }
 };
-
-let students = getData("thai_students");
-let trainers = getData("thai_trainers");
-let subscriptions = getData("thai_subscriptions");
-let attendance = getData("thai_attendance");
-
-function saveData(){
-localStorage.setItem("thai_students",JSON.stringify(students));
-localStorage.setItem("thai_trainers",JSON.stringify(trainers));
-localStorage.setItem("thai_subscriptions",JSON.stringify(subscriptions));
-localStorage.setItem("thai_attendance",JSON.stringify(attendance));
-render();
+scan()
+}catch(e){alert('تعذر تشغيل الكاميرا. اسمح للموقع باستخدام الكاميرا وتأكد من فتحه عبر HTTPS.')}
 }
 
-function escapeHTML(value){
-return String(value ?? "").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function renderFinance(){
+let f=$('financeFilter')?.value||'all';
+let rows=db.finance.filter(x=>f==='all'||x.type===f);
+$('financeTable').innerHTML=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${x.type==='income'?'دخل':'مصروف'}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${money(x.amount)}</td><td><div class="actions"><button class="btn secondary small" onclick="openIncome(${x.id})">تعديل</button><button class="btn danger small" onclick="del('finance',${x.id})">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد حركات مالية</td></tr>';
+let d=today(),m=d.slice(0,7),y=d.slice(0,4);
+let sum=arr=>arr.reduce((a,x)=>a+(x.type==='income'?x.amount:-x.amount),0);
+$('incomeDay').textContent=money(sum(db.finance.filter(x=>x.date===d)));
+$('incomeMonth').textContent=money(sum(db.finance.filter(x=>x.date.startsWith(m))));
+$('incomeYear').textContent=money(sum(db.finance.filter(x=>x.date.startsWith(y))));
+$('netIncome').textContent=money(sum(db.finance))
 }
 
-function showSection(id,button){
-document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-button.classList.add("active");
+function renderProducts(){
+$('productsTable').innerHTML=db.products.filter(p=>p.name.toLowerCase().includes(($('productSearch')?.value||'').toLowerCase())).map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td>${money(p.cost)}</td><td>${p.stock}</td><td><div class="actions"><button class="btn secondary small" onclick="openProduct(${p.id})">تعديل</button><button class="btn danger small" onclick="del('product',${p.id})">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات</td></tr>';
+$('salesTable').innerHTML=db.sales.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(db.products.find(p=>p.id==s.productId)?.name||'منتج محذوف')}</td><td>${s.qty}</td><td>${money(s.total)}</td><td><button class="btn danger small" onclick="del('sale',${s.id})">حذف البيع</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد مبيعات</td></tr>'
 }
 
-function removeItem(type,id){
-if(!confirm("هل أنت متأكد من الحذف؟"))return;
-if(type==="student"){
-students=students.filter(x=>x.id!==id);
-subscriptions=subscriptions.filter(x=>x.studentId!==id);
-attendance=attendance.filter(x=>x.studentId!==id);
-}
-if(type==="trainer")trainers=trainers.filter(x=>x.id!==id);
-if(type==="subscription")subscriptions=subscriptions.filter(x=>x.id!==id);
-if(type==="attendance")attendance=attendance.filter(x=>x.id!==id);
-saveData();
-}
-
-function studentName(id){
-const s=students.find(x=>x.id===id);
-return s?s.name:"طالب محذوف";
+function renderDashboard(){
+$('sPlayers').textContent=db.players.length;
+$('sCoaches').textContent=db.coaches.length;
+$('sActive').textContent=db.subs.filter(s=>daysLeft(s.end)>=0).length;
+$('sToday').textContent=money(db.finance.filter(x=>x.date===today()&&x.type==='income').reduce((a,x)=>a+x.amount,0));
+$('recentPlayers').innerHTML=db.players.slice(-5).reverse().map(p=>{
+let s=currentSub(p.id);
+return `<tr><td>${esc(p.name)}</td><td>${esc(coachName(p.coachId))}</td><td>${esc(p.phone)}</td><td>${s?statusOf(s):'—'}</td></tr>`
+}).join('')||'<tr><td colspan="4" class="empty">لم يتم تسجيل لاعبين بعد</td></tr>';
+let exp=db.subs.filter(s=>daysLeft(s.end)>=0&&daysLeft(s.end)<=7);
+$('expiryAlerts').innerHTML=exp.length?exp.map(s=>`<p>⚠ ${esc(playerName(s.playerId))} — متبقي ${daysLeft(s.end)} يوم</p>`).join(''):'لا توجد اشتراكات تنتهي خلال 7 أيام.'
 }
 
-document.getElementById("studentForm").addEventListener("submit",e=>{
-e.preventDefault();
-students.push({
-id:Date.now(),
-name:document.getElementById("studentName").value.trim(),
-phone:document.getElementById("studentPhone").value.trim(),
-age:document.getElementById("studentAge").value,
-plan:document.getElementById("studentPlan").value
-});
-e.target.reset();
-saveData();
-alert("تم تسجيل الطالب بنجاح");
-});
+function renderAll(){renderDashboard();renderPlayers();renderCoaches();renderSubs();renderFinance();renderProducts()}
 
-document.getElementById("trainerForm").addEventListener("submit",e=>{
-e.preventDefault();
-trainers.push({
-id:Date.now(),
-name:document.getElementById("trainerName").value.trim(),
-phone:document.getElementById("trainerPhone").value.trim(),
-specialty:document.getElementById("trainerSpecialty").value.trim()
-});
-e.target.reset();
-saveData();
-alert("تم إضافة المدرب بنجاح");
-});
-
-document.getElementById("subscriptionForm").addEventListener("submit",e=>{
-e.preventDefault();
-const studentId=Number(document.getElementById("subscriptionStudent").value);
-if(!students.some(s=>s.id===studentId)){
-alert("سجل الطالب أولاً");
-return;
-}
-const start=document.getElementById("subscriptionStart").value;
-const end=document.getElementById("subscriptionEnd").value;
-if(end<start){
-alert("تاريخ الانتهاء يجب أن يكون بعد البداية");
-return;
-}
-subscriptions.push({
-id:Date.now(),
-studentId,
-type:document.getElementById("subscriptionType").value,
-start,end
-});
-e.target.reset();
-saveData();
-alert("تم حفظ الاشتراك");
-});
-
-document.getElementById("attendanceForm").addEventListener("submit",e=>{
-e.preventDefault();
-const studentId=Number(document.getElementById("attendanceStudent").value);
-if(!students.some(s=>s.id===studentId)){
-alert("سجل الطالب أولاً");
-return;
-}
-attendance.push({
-id:Date.now(),
-studentId,
-date:document.getElementById("attendanceDate").value,
-status:document.getElementById("attendanceStatus").value
-});
-e.target.reset();
-document.getElementById("attendanceDate").value=new Date().toISOString().slice(0,10);
-saveData();
-alert("تم تسجيل الحالة");
-});
-
-function render(){
-document.getElementById("studentCount").textContent=students.length;
-document.getElementById("trainerCount").textContent=trainers.length;
-document.getElementById("subscriptionCount").textContent=subscriptions.length;
-document.getElementById("attendanceCount").textContent=
-attendance.filter(a=>a.status==="حاضر").length;
-
-document.getElementById("studentsList").innerHTML=students.map(s=>`
-<tr>
-<td>${escapeHTML(s.name)}</td>
-<td>${escapeHTML(s.phone)}</td>
-<td>${escapeHTML(s.age)}</td>
-<td>${escapeHTML(s.plan)}</td>
-<td><button class="danger" onclick="removeItem('student',${s.id})">حذف</button></td>
-</tr>`).join("") || '<tr><td colspan="5">لا يوجد طلاب حتى الآن</td></tr>';
-
-document.getElementById("trainersList").innerHTML=trainers.map(t=>`
-<tr>
-<td>${escapeHTML(t.name)}</td>
-<td>${escapeHTML(t.phone)}</td>
-<td>${escapeHTML(t.specialty)}</td>
-<td><button class="danger" onclick="removeItem('trainer',${t.id})">حذف</button></td>
-</tr>`).join("") || '<tr><td colspan="4">لا يوجد مدربون حتى الآن</td></tr>';
-
-const options=students.map(s=>`<option value="${s.id}">${escapeHTML(s.name)}</option>`).join("");
-document.getElementById("subscriptionStudent").innerHTML=
-'<option value="">اختر الطالب</option>'+options;
-document.getElementById("attendanceStudent").innerHTML=
-'<option value="">اختر الطالب</option>'+options;
-
-document.getElementById("subscriptionsList").innerHTML=subscriptions.map(s=>{
-const expired=s.end<new Date().toISOString().slice(0,10);
-return `<tr>
-<td>${escapeHTML(studentName(s.studentId))}</td>
-<td>${escapeHTML(s.type)}</td>
-<td>${escapeHTML(s.start)}</td>
-<td>${escapeHTML(s.end)}</td>
-<td class="${expired?'':'success'}">${expired?'منتهي':'نشط'}</td>
-<td><button class="danger" onclick="removeItem('subscription',${s.id})">حذف</button></td>
-</tr>`;
-}).join("") || '<tr><td colspan="6">لا توجد اشتراكات</td></tr>';
-
-document.getElementById("attendanceList").innerHTML=attendance.map(a=>`
-<tr>
-<td>${escapeHTML(studentName(a.studentId))}</td>
-<td>${escapeHTML(a.date)}</td>
-<td>${a.status==="حاضر"?'✅ حاضر':'❌ غائب'}</td>
-<td><button class="danger" onclick="removeItem('attendance',${a.id})">حذف</button></td>
-</tr>`).join("") || '<tr><td colspan="4">لا يوجد سجل حضور</td></tr>';
+function exportData(){
+let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='thai-fit-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)
 }
 
-document.getElementById("attendanceDate").value=new Date().toISOString().slice(0,10);
-render();
+function importData(e){
+let file=e.target.files[0];if(!file)return;
+let r=new FileReader();
+r.onload=()=>{try{let x=JSON.parse(r.result);db={...blank(),...x};save();alert('تم استيراد النسخة الاحتياطية')}catch(err){alert('ملف النسخة الاحتياطية غير صالح')}};
+r.readAsText(file)
+}
+
+function resetData(){if(confirm('سيتم حذف كل بيانات هذا المتصفح. هل أنت متأكد؟')){db=blank();save();closeModal('settingsModal')}}
+$('year').textContent=new Date().getFullYear();
+$('barcodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')scanBarcode()});
+renderAll();
 </script>
-
 </body>
 </html>
